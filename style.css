@@ -143,3 +143,4 @@ body:has(#wklist:not([hidden])) #got{margin-top:58px}
 body.ts #cap{bottom:calc(257px + env(safe-area-inset-bottom))}
 html[lang=en] .dg i{font-size:12.5px;margin-left:0;margin-right:1px}html[lang=en] #tosi i{font-size:14px;margin-left:2px}
 body.ts #tm-msg{font-size:16px;padding:11px 6px}
+.now{min-width:0;flex:1 1 0}.tb{flex:none}#day{white-space:normal;word-break:keep-all;display:block}
