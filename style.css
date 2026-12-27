@@ -138,4 +138,7 @@ body:has(#wklist:not([hidden])) #got{margin-top:58px}
 #shr[hidden]{display:none}#sh-info{margin-bottom:8px}
 #nw .chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;color:var(--sub)}#nw h3{font-size:17px;font-weight:400;margin:12px 0 4px}#nw ul{margin:0 0 8px;padding-left:1.2em}#nw li{margin:5px 0}#nw details{border-top:1px solid var(--line)}#nw summary{padding:11px 0;font-size:16px;color:var(--sub);cursor:pointer}#ver.new{color:#ffd27a}
 #ver{white-space:pre-line}
-#lf-osa{background:var(--acc);color:var(--acct);text-align:center;margin-bottom:12px}#lf-osa[hidden],#lf-yoso[hidden]{display:none}#lf-yoso{margin:0 0 12px;font-size:15px;color:var(--sub)}
+#tosi{grid-template-columns:1fr 78px auto;column-gap:4px;height:72px;margin:-2px 0 8px}#tosi[hidden]{display:none}#tosi .wh{height:72px}#tosi .fl{top:12px;height:48px}#tosi .fl span{height:24px}#tosi .fl b{height:48px;line-height:48px;font-size:27px}#tosi .fl .f1,#tosi .fl .f3{top:24px}#tosi .fl .f1 b,#tosi .fl .f3 b{top:-24px}#tosi i{margin-bottom:14px}.fl b.no{opacity:.38}
+#ts-n{min-width:0;text-align:left;color:var(--dkt);align-self:center;padding:4px 8px 4px 2px}#ts-n b{display:block;font-weight:400;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ts-n span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;opacity:.86}
+body.ts #cap{bottom:calc(257px + env(safe-area-inset-bottom))}
+html[lang=en] .dg i{font-size:12.5px;margin-left:0;margin-right:1px}html[lang=en] #tosi i{font-size:14px;margin-left:2px}

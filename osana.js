@@ -18,7 +18,7 @@ function add(G, p, r, b, f) { const M = root.MIND, z = r[r.length - 1], q0 = z.t
     o.bn = p.bn && p.bn.y === b ? p.bn : { y: b, m: 4 + (h1(p.id, 66) * 9 | 0), d: 1 + (h1(p.id, 67) * 28 | 0) }; r.push({ p, k: 0, t: 'ima', a: p.yk ? p.yk.y : 0, z: 9999 }); } else { [o.fam, o.giv, o.mind, o.look] = q0; o.bn = { y: b, m: 4 + (h1(z.p.id * 7 + z.k, 66) * 9 | 0), d: 1 + (h1(z.p.id * 7 + z.k, 67) * 28 | 0) }; }
   L.push(o); for (const e of r) IX.set(key(e.p.id, e.k), o); if (p && p.ato != null) { IX.set(key(p.ato, 0), o); r.push({ p: G.people[p.ato], k: 0, t: 'ima', a: p.atoY, z: 9999 }); } }
 // 園の子の名前。お母さんも同じ苗字(en.js から)
-const en = (p, k) => { const o = p.osa ? idn(p.id, k) : null; return o ? { fam: o.fam, giv: o.giv, name: o.fam + ' ' + o.giv, mind: o.mind, look: o.look } : null; }, linked = p => { const o = of(p); return !!(o && o.p); };
+const en = (p, k) => { const o = p.osa ? idn(p.id, k) : null; return o ? { fam: o.fam, giv: o.giv, name: o.fam + ' ' + o.giv, mind: o.mind, look: o.look } : null; }, linked = p => { const o = IX && of(p); return !!(o && o.p); };
 // 結婚した人の旧姓
 function set(G) { if (!L) return; for (const o of L) if (o.kyu && o.p) o.p.kyu = (o.p.bk || 0) ? '' : o.kyu; }
 // ---------- その年の、同じ人 ----------
@@ -29,10 +29,12 @@ const bn = p => { const o = of(p); return o && o.bn; }, lid = p => { const o = o
 function life(G, p) { const o = of(p), F = root.FUSHI.lifeOf; if (!o) return F(G, p); p.bn = o.bn; if (o.l) return o.l; const K = root.KOYOMI, l = [], ev = (y, e, k) => { const n = y < FROM ? null : K.evs(y)[e]; if (n != null) l.push({ y, n, k }); }, has = (t, y) => o.r.some(r => r.t === t && y >= r.a && y <= r.z); if (has('en', o.b + 5)) ev(o.b + 6, 'esotsu', 'sotsuen'); if (has('pupil', o.b + 7)) ev(o.b + 7, 'nyu', 'sho'); if (has('teen', o.b + 13)) ev(o.b + 13, 'cnyu', 'chu');
   for (const e of o.la || []) if (!l.some(q => q.y === e.y && q.k === e.k)) l.push(e); return o.l = l.sort((a, b) => a.y - b.y || a.n - b.n); }
 // 今の年表の控え。今の年のうちに
-function fin(G) { if (!L || !root.KOYOMI) return; for (const o of L) if (o.p) { const p = o.p; if (!p.yk) p.bn = o.bn; o.la = root.FUSHI.lifeOf(G, p).slice(); if (p.ato != null) o.la.push(...root.FUSHI.lifeOf(G, G.people[p.ato])); o.home = p.ato != null || !p.gone && !p.yoso && p.home !== 'Z' ? 1 : 0; } }
+function fin(G) { if (!L || !root.KOYOMI) return; for (const o of L) if (o.p) { const p = o.p; o.w0 = p.w0 || 0; if (!p.yk) p.bn = o.bn; o.la = root.FUSHI.lifeOf(G, p).slice(); if (p.ato != null) o.la.push(...root.FUSHI.lifeOf(G, G.people[p.ato])); o.home = p.ato != null || !p.gone && !p.yoso && p.home !== 'Z' ? 1 : 0; } }
 // ---------- 行き先 ---------- 子どものころの、会いやすい年。今の、その人
 const near = (v, y) => y >= v[0] && y < v[1];
 function mukashi(G, p) { const o = of(p); if (o) { const r = o.r.find(r => r.t === 'pupil') || o.r.find(r => r.t === 'teen') || o.r.find(r => r.t === 'en'); if (!r) return null; return Math.max(r.a, Math.min(r.z, r.t === 'pupil' ? o.b + 9 : r.t === 'teen' ? o.b + 14 : o.b + 4)); } const w = p.mae != null ? G.people[p.mae] : p; if (w.haha) return Math.max(FROM, w.bn.y + 9); if (p.tl && p.tl.iv && p.kind === 'home') { const b = p.tl.born; for (const a of [9, 10, 8, 11, 12, 7, 13, 14, 6, 5]) if (b + a >= FROM && p.tl.iv.some(v => near(v, b + a))) return b + a; } return null; }
-const imaOf = (G, p) => { const o = of(p); if (o) return { p: o.p && (o.p.ato != null ? G.people[o.p.ato] : o.p), here: o.home || 0 }; const q = p.yk && p.ato != null ? G.people[p.ato] : p; return p.yk && p.haha ? { p: q, here: p.ato != null || !(p.machi && p.machi <= 2026) ? 1 : 0 } : p.tl && p.kind === 'home' ? { p, here: p.tl.iv.some(v => near(v, 2026)) ? 1 : 0 } : null; };
-root.OSANA = { build, set, en, linked, at, of, idn, bn, lid, life, fin, mukashi, imaOf, list: () => L };
+/* その年に街にいるか。年齢のダイヤルの字の濃さと、行くまえの知らせに使う */
+const yk = (G, p, y) => p.ato != null && y >= p.atoY ? iv(G.people[p.ato], y) : !(p.machi && y >= p.machi) && y >= (p.haha ? p.bn.y : p.yk.y - 1), iv = (p, y) => p.tl.iv.some(v => near(v, y));
+function iru(G, p) { const o = of(p), y0 = yr(G); if (o) { const q = o.p; return y => o.r.some(r => r.t !== 'ima' && y >= r.a && y <= r.z) || !!q && (q.yk ? yk(G, q, y) : q.tl && q.tl.iv ? iv(q, y) : y >= (o.w0 || 1975)); } if (p.yk) return y => yk(G, p, y); if (p.mae != null) return y => iv(p, y) || y < p.ie.y && yk(G, G.people[p.mae], y); if (p.tl && p.tl.iv) return y => iv(p, y); const a = p.w0 || 1975, z = p.w1 || 9999; return y => y >= a && y < z; }
+root.OSANA = { build, set, en, linked, at, of, idn, bn, lid, life, fin, mukashi, iru, list: () => L };
 })(typeof window !== 'undefined' ? window : globalThis);
