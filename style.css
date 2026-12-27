@@ -138,3 +138,4 @@ body:has(#wklist:not([hidden])) #got{margin-top:58px}
 #shr[hidden]{display:none}#sh-info{margin-bottom:8px}
 #nw .chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;color:var(--sub)}#nw h3{font-size:17px;font-weight:400;margin:12px 0 4px}#nw ul{margin:0 0 8px;padding-left:1.2em}#nw li{margin:5px 0}#nw details{border-top:1px solid var(--line)}#nw summary{padding:11px 0;font-size:16px;color:var(--sub);cursor:pointer}#ver.new{color:#ffd27a}
 #ver{white-space:pre-line}
+#lf-osa{background:var(--acc);color:var(--acct);text-align:center;margin-bottom:12px}#lf-osa[hidden],#lf-yoso[hidden]{display:none}#lf-yoso{margin:0 0 12px;font-size:15px;color:var(--sub)}
