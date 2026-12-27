@@ -109,5 +109,5 @@ function outside(h) { const { G, L, box, dk, vis, nf, tint, tree, glyph, crowd, 
 // ---------- 言葉 ----------
 const next = (p, u) => { const e = p.plan.find(e => e[1] === u && (e[2] === p.act || p.st > 1)); return e ? e[2] : ''; };
 function say(p, t) { const a = p.act, w = q => q ? q.fam + ' ' + q.giv : ''; if (/^b_oki/.test(a)) return t('byo.' + (p.kind === 'nyukyo' ? 'h' : '') + a.slice(2)); return t('byo.' + a.slice(2), { n: a === 'b_aka' || a === 'b_ubu' ? p.akago || '' : w(p.mim) }); }
-root.BYOIN = { Y, build, set: G => { if (G.BY && G.BY.y !== yr(G)) set(G, yr(G)); }, reset: G => { if (G.BY) G.BY.y = 0; }, after, fit, seat, next, floor, roof, snow, outside, fx, dim, say, kin, closed, WK, init: h => { h1 = h; } };
+root.BYOIN = { nurse: p => p.jobs && p.jobs.some(j => j[1] === 'kango') && h1 && h1(p.id, 301) < .5, Y, build, set: G => { if (G.BY && G.BY.y !== yr(G)) set(G, yr(G)); }, reset: G => { if (G.BY) G.BY.y = 0; }, after, fit, seat, next, floor, roof, snow, outside, fx, dim, say, kin, closed, WK, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);
