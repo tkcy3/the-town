@@ -63,5 +63,5 @@ const cyc = (l, k) => l[k % l.length], spot = (u, p, i, k, tk) => { const v = u.
 root.JIN_WRAP = () => { const O = root.OLD.SPOT; for (const t of ['michi', 'koen']) { const o = O[t]; O[t] = (u, p, i, k, tk) => /^j_/.test(p.act) || p.act === 'h_mama' ? spot(u, p, i, k, tk) : o(u, p, i, k, tk); } };
 // いまの様子の言葉。よそにいるとき
 const where = (G, p, t) => { if (!p.yk) { const m = G.min / 60; return p.jt && p.o === 'Z' && !G.weekend() && m > 7 && m < 20 ? t('job.' + p.jt)[1] : ''; } const a = p.age; if (p.yoso) return t('jin.yoso', { j: t('job.' + (JB[p.jb] ? p.jb : 'tei'))[0] }); if (p.o === 'N' && a < 15) return t('jin.gakko'); if (p.o === 'Z' && inn(G, p)) return t('jin.' + p.byo.k); const m = G.min / 60, j = JB[p.jb]; if (p.o === 'Z' && p.wk && j) return p.wk > 1 && (m > 20 || m < 10) ? t('jin.yakin') : t('job.' + p.jb)[1]; if (p.o !== 'Z' && j && j[6] === 'H' && p.wk && m > 9 && m < 23) return t('job.' + p.jb)[1]; return ''; };
-root.JINSEI = { alt: 1, omise, build, name, set, plan, after, fit, sugata, life, days, is, where, cohort, jobAt, JB, init: h => { h1 = h; } };
+root.JINSEI = { uni, alt: 1, omise, build, name, set, plan, after, fit, sugata, life, days, is, where, cohort, jobAt, JB, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);
