@@ -38,5 +38,5 @@ function doing(p, G) { GN = G; const m = G.min, late = m > 1170 || m < 200, l = 
   if (food) return on((w && t('pun.com')) + w + N(DRINK[e[0]] ? 'drink' : u.t === 'cafe' ? 'cafe' : 'eat', { food })); return on((w && t('pun.com')) + w + (u.t === 'shop' && t('at.' + TOWN.SK[u.v]) || t('at.' + u.t + u.v) || t('at.' + u.t))); }
 const next = (p, G) => { const r = G.next(p); return r ? t('now.next', { h: r[0] }) : t('now.noNext'); };
 const doing1 = (p, G) => { const a = doing(p, G); return p.off && p.st === 1 && p.in && p.in.t !== 'home' ? t('yasumi.in', { a }) : a; };
-root.LIFE = { shop: shopName, SCENES, doing: doing1, next, title: id => t('scene.' + id)[0], line: id => t('scene.' + id)[1], now: (u, G) => { P = G.people; return SCENES.filter(s => s[1] && s[1](u, G)); } };
+root.LIFE = { shop: shopName, SCENES, doing: (p, G) => { const a = doing1(p, G), b = root.TEMO.say(p, G, t); return b ? a + b : a; }, next, title: id => t('scene.' + id)[0], line: id => t('scene.' + id)[1], now: (u, G) => { P = G.people; return SCENES.filter(s => s[1] && s[1](u, G)); } };
 })(typeof window !== 'undefined' ? window : globalThis);
