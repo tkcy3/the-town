@@ -52,7 +52,7 @@ A.SIGNT = { // 看板
 // ---------- 人の場所 [x, 上げる, 姿勢, 向き, 足もとを隠す高さ] ----------
 const cyc = (a, k) => a[((k % a.length) + a.length) % a.length];
 function spot(u, p, tk) {
-  const i = p.pos, k = ((tk + p.id * 5) / (9 + p.id % 7) | 0) + p.id, t = u.t, m = p.act; if (m === 'oso') return root.OSO.spot(u, p, k); if (/^f_(zan|su_)/.test(m)) return [(u.w >> 1) - 8 + (p.fi || 0) * 10, 0, cyc([0, 10, 0, 11, 5], k), p.fi ? 1 : 0, 0]; if (root.OLD.SPOT[t]) return root.OLD.SPOT[t](u, p, i, k, tk);
+  const i = p.pos, k = ((tk + p.id * 5) / (9 + p.id % 7) | 0) + p.id, t = u.t, m = p.act; if (m === 'oso') return root.OSO.spot(u, p, k); if (/^f_(zan|su_)/.test(m)) return [(u.w >> 1) - 8 + (p.fi || 0) * 10, 0, cyc([0, 10, 0, 11, 5], k), p.fi ? 1 : 0, 0]; { const O = root.OLD.SPOT[t], z = O && O(u, p, i, k, tk); if (z) return z; }
   if (i >= 100) { const j = i - 100; // お店の人
     if (t === 'food' && j > 1) return [(j & 1 ? 40 : 70) + cyc([0, 9, -6, 4], k >> 2), 0, cyc([0, 10, 11, 10], k), k >> 2 & 1, 0];
     if (t === 'food') return u.v % 8 === 2 && !j ? [17 + cyc([0, 0, 6, 6, 12, 12, 6, 0], tk >> 5), 0, (tk >> 2) % 14 > 8 ? 10 + ((tk >> 2) & 1) : (tk >> 2) % 5 ? 10 : 0, 0, 10] : j ? [47 - cyc([0, 3, 0, -3], k >> 2), 0, cyc([10, 10, 11, 0], k), 1, 10] : [12 + cyc([0, 8, 18, 26, 12], k >> 1), 0, cyc([10, 11, 0, 10], k), k >> 2 & 1, 10];
