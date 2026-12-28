@@ -50,6 +50,7 @@ function fig(b, pose) {
       if (b.t === 'coat') R(x, ly, 5, 3, 'c');
       if (b.l === 'long') { R(x - 1, ly - 1, 6, GH - 4 - ly, 'p'); R(x - 1, ly + 1, 1, GH - 6 - ly, 'z'); } if (b.l === 'mini') R(x - 1, ly - 1, 6, 3, 'p');
       if (b.l === 'wide') { if (pose === 2) { R(x - 2, ly + 2, 3, fl - 3, 'p'); R(x + 3, ly + 2, 3, fl - 3, 'p'); } else { R(x - 1, ly + 1, 3, fl - 2, 'p'); R(x + 2, ly + 1, 3, fl - 2, 'p'); } R(x + 1, ly, 2, 2, 'p'); }
+      /* 足首までの長い衣（牧師さん、お坊さん） */ if (b.l === 'robe') { const o = pose === 2 ? 1 : 0; for (let j = ly - 1; j < GH - 1; j++) { const e = j > ly + (fl >> 1) ? 1 : 0; R(x - 1 - (o && e), j, 6 + e + (o && e), 1, 'c'); R(x - 1 - (o && e), j, 1, 1, 'd'); if (j > ly + 1) g[j][x + 2] = 'd'; } }
       if (b.l === 'shorts') for (let j = ly + 3; j < GH - 1; j++) for (let i = 0; i < GW; i++) if (g[j][i] === 'p') g[j][i] = 's'; if (b.l === 'hem') for (let i = 0; i < GW; i++) if (g[GH - 2][i] === 'p') g[GH - 2][i] = 'w'; if (b.l === 'pants' || b.l === 'hem') { if (pose !== 2 && pose !== 3) for (let j = ly + 1; j < GH - 2; j++) if (g[j][x] === 'p') g[j][x] = 'z'; }
       if (b.pt === 17) { R(x - (pose === 2 ? 1 : 0), ly - 1, pose === 2 ? 6 : 5, fl - 1, 'c'); for (let j = ly + 1, q = 0; j < GH - 2; j++, q++) { const n = Math.min(5, 1 + (q >> 1)); for (let i = 0; i < n; i++) if ((i * 3 + j * 2) % 4 < 2) g[j][x + 4 - i] = 'x'; } }
       if (b.pt === 11) { R(x - (pose === 2 ? 1 : 0), ly - 1, pose === 2 ? 6 : 5, fl - 1, 'c'); for (let j = ly; j < GH - 2; j += 2) g[j][x + (j % 4 ? 1 : 3)] = 'x'; }
@@ -69,6 +70,7 @@ function fig(b, pose) {
     case 12: set(X1 - 2, sh + 2, 'x'); set(X1 - 1, sh + 2, 'x'); set(X1 - 2, sh + 3, 'x'); break; case 13: set(X1 - 1, sh, 'w'); set(X1 - 2, sh, 'w'); break; case 14: for (let i = tx; i < X1; i++) set(i, sh + tl - 1, 'k'); break; case 16: set(X1 - 1, sh, 'w'); set(X1 - 2, sh, 't'); set(X1 - 2, sh + 1, 't'); break; case 15: for (let j = sh; j < sh + tl; j++) set(tx + (j - sh), j, 'x'); break; } }
   if (b.pt === 17) { for (let i = tx; i < tx + tw; i++) { g[sh + 4][i] = 'y'; g[sh + 5][i] = 'y'; } for (const [i, j] of [[1, 2], [3, 6], [0, 6]]) if (g[sh + j]) g[sh + j][tx + i] = 'x'; R(tx - 2, sh + 5, 1, 2, 'y'); }
   if (b.pt === 11) { R(tx - 1, sh + 1, 2, 4, 'c'); }
+  /* 18 首からさげる帯と白いえり  19 肩からななめの袈裟 */ if (b.pt === 18 || b.pt === 19) { const e = tx + tw - 1; R(tx - 1, sh + 1, 2, 5, 'c'); R(tx - 1, sh + 1, 1, 5, 'd'); if (b.pt === 18) { g[sh][e] = 'w'; for (let j = sh + 1; j < Math.min(GH - 3, ly + 4); j++) g[j][e] = 'x'; g[sh][e - 1] = 'x'; } else for (let j = 0; j < tl; j++) for (let i = 0; i < 3; i++) { const c = tx + tw - 1 - i - (j >> 1) + 1; if (c >= tx && c <= e) g[sh + j][c] = 'x'; } }
   // 腕
   const ex = tx + tw;
   if (pose === 1) { R(ex - 1, sh + 2, 3, 1, 'a'); R(ex + 1, sh + 1, 1, 1, 's'); } else if (pose === 2) { R(ex, sh + 2, 1, 3, 'a'); R(ex + 1, sh + 4, 1, 1, 's'); R(tx - 1, sh + 3, 1, 2, 'a'); }
