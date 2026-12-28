@@ -13,7 +13,7 @@ function motsu(G, p) { if (p.kind === 'oma') return p.act === 'k_junkai' || p.ch
 const GK = u => u && u.b && (u.b.kind === 'school' || u.b.kind === 'hall'), koso = (G, p) => p.kl && p.kl.v > 3 && !p.kid && G.CU && (() => { if (G._koD !== G.day) { G._koD = G.day; const l = G.people.filter(q => q.kl && q.kl.v > 3 && !q.gone && !q.kid && q.home === 'V'); G._ko = l.length && r(G.day, 5) < .4 ? l[r(G.day, 6) * l.length | 0].id : -1; } return G._ko === p.id; })();
 const X = (G, o) => typeof o === 'object' ? o.x : G.OUT[o] ? G.OUT[o][0] : null, ie = (p, o) => o === p.home || typeof o === 'string' && /^(oya|en)$/.test(p.kind) && o !== 'Z' || typeof o === 'object' && o && o.t === 'home';
 // 道順が決まったとき。1=駅まで乗る 2=駅から乗る 3=ずっと乗る 4=うしろに乗せてもらう子
-function kimeru(G, p, to, L, from) { p.cha = 0; p.cf = p.st && p.b >= 0 ? p.b : -1; if (G.wea || !L.length || p.tug || p.hare || p.cer || p.gone) return;
+function kimeru(G, p, to, L, from) { p.cha = 0; p.cf = p.st && p.b >= 0 ? p.b : -1; if (G.wea || !L.length || L.some(l => l.k === 'U') || p.tug || p.hare || p.cer || p.gone) return;
   if (p.kind === 'en' && p.oya && !p.bus && p.en && p.en.v < 3 && (from === 'V' || to === 'V') && !L.some(l => l.k === 'T') && noseru(G, p.oya)) { p.cha = 4; return; }
   const c = G.cur(p)[4]; if (c && c.ids && c.ids.length > 1 || !motsu(G, p)) return; if (p.kind === 'oma') { if (p.act === 'k_junkai' || from && from.t !== 'koban' && to && to.t === 'koban') p.cha = 3; return; }
   if (p.kind === 'oya' && !(noseru(G, p) && (from === 'V' || to === 'V'))) return; const gd = !G.weekend() && !root.KYU.nagai(G); if (gd && (p.kind === 'pupil' && p.kid || p.kl && p.kl.v > 3 && !p.kid && !koso(G, p))) return; if (/^(sensei|sanpo|tako|kane)$/.test(p.act)) return;
@@ -24,7 +24,7 @@ const noseru = (G, o) => o.kind === 'oya' && !o.gone && o.en1 && o.en1.v < 3 && 
 const inB = (G, p, i) => { const b = i >= 0 && G.blds[i]; return b && p.x > b.x - 3 && p.x < b.x + b.wpx + 3; };
 // いま、またがっているか
 function on(G, p) { if (!p.cha || p.st !== 2 || p.y > 3 || !p.legs.length) return false; const l = p.legs[0].k; if (l === 'R' || p.cha !== 3 && p.cha !== 4) { const T = p.legs.some(l => l.k === 'T'); if (p.cha === 1 ? !T : p.cha === 2 ? T : true) return false; } if (inB(G, p, p.b) || inB(G, p, p.cf)) return false; if (p.kl && p.kl.v > 3 && !p.kid && G.CU) { const c = G.CU, a = c.yard.x - 90, z = c.hb.x + 300; if (p.x > a && p.x < z) return false; } return true; }
-const fast = (G, p) => p.cha === 4 ? on(G, p.oya) || p.oya.st !== 2 ? 1.9 : 1 : p.kind === 'oya' ? 1.9 : p.kid ? 1.9 : 2.2;
+const fast = (G, p) => p.cha === 4 ? on(G, p.oya) || p.oya.st !== 2 ? 1.6 : 1 : p.kind === 'oya' ? 1.6 : p.kid ? 1.6 : 1.8;
 // うしろに乗っている子は、親といっしょに描く
 const kakure = (G, p) => p.cha === 4 && p.oya && on(G, p.oya) && Math.abs(p.oya.x - p.x) < 90;
 // ---------- 絵 ---------- 車輪、わく、かご。x はまん中、Y は地面の高さ
