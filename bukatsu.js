@@ -13,7 +13,7 @@ const onna = p => p.yk ? p.yk.f : p.tl ? p.tl.f : p.fe;
 /* 高校生だった人の部。年表にも使う */ const kouBu = p => p.yk && p.yk.y >= root.GAKKO.OPEN ? pick(KOU, p.yk.y, p.yk.f, r(p.id, 3)) : '';
 function bu(G, p) { if (p.gone || p.kind === 'teach' || p.yt) return ''; if (p.kl && p.kl.v > 3) { const y = root.GAKKO.nend(G) - Math.max(0, Math.min(2, root.GAKKO.A7(G, p) - 13)); return pick(CHU, y, onna(p), r(p.id, 5 + (p.bk || 0) * 3)); } if (p.yk && !p.yoso && !G.KK.b.gone && root.GAKKO.stage(G, p) === 'kou') return kouBu(p); return ''; }
 const spo = c => !/^(sui|kei|bi)$/.test(c), nth = G => G.wdOf ? G.day - G.wdOf(yr(G)) : 160;
-/* 引退の日。運動部は7月19日か、その前の登校日。文化部は11月2日か、その前 */ const intaiD = (y, c) => { const K = root.KOYOMI; let n = spo(c) ? K.no(y, 7, 19) : K.no(y, 11, 2); while (K.off(y, n)) n--; return n; };
+/* 引退の日。運動部は7月19日か、その前の登校日。文化部は11月2日か、その前 */ const intaiD = (y, c) => { const K = root.KOYOMI; let n = spo(c) ? K.no(y, 7, 19) : K.no(y, 11, 2); while (K.off(y, n) || y > 2018 && K.at(y, n).w === 2) n--; return n; };
 const saigo = (G, p) => p.yk ? root.GAKKO.nend(G) - p.yk.y === 2 : root.GAKKO.A7(G, p) === 15;
 function basho(G, p, c) { const k = p.yk ? G.KK : G.CU, t = PL[c]; if (t === 'yard' && G.wea) return p.yk ? G.KK.cl[Math.max(0, Math.min(2, root.GAKKO.nend(G) - p.yk.y))] : p.kl; return t === 'yard' ? k.yard : t === 'hall' ? k.hall : p.yk ? k.sub[1] : k.rooms[t === 'music' ? 1 : 2]; }
 // ---------- その日の部活 ---------- ほかの予定ができたあとに、入れかえる

@@ -176,3 +176,9 @@ html[lang=en] #kinl i{font-size:13px}
 
 #list small,#hisl small,.sgl small{display:inline-block}
 .sheet button span{word-break:auto-phrase}
+/* 速さの一覧。ボタンのすぐ上に開く */
+#spd{position:absolute;left:10px;bottom:calc(63px + env(safe-area-inset-bottom));z-index:5;display:grid;gap:4px;padding:5px;background:var(--deck);border:2px solid var(--trim);border-radius:calc(var(--keyr) + 5px);box-shadow:0 2px 10px #1a130e80}
+#spd[hidden],#spd button[hidden]{display:none}#spd button{width:74px;height:48px;font-size:19px;border-radius:var(--keyr);background:var(--key);color:var(--keyt);box-shadow:var(--keysh)}
+#spd button[aria-pressed=true],#spd button.at{background:var(--keyon);color:var(--keyont)}#spd button.at{outline:2px solid var(--keyt);outline-offset:-2px}
+#b-fast{touch-action:none}
+#lflist span small{display:block;font-size:13px;color:var(--sub);line-height:18px;margin-top:2px}
