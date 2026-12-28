@@ -11,7 +11,8 @@ root.CROWD = { make(G, { T, rng, trade, mallU, nightU, truck, canEat }) {
   const split = (l, g) => { const r = []; while (l.length) { const q = PAT[Math.floor(g() * PAT.length)]; for (const n of q) if (l.length) r.push(l.splice(0, n)); } return r; };
   const seed = (a, b, c) => { const g = rng(Math.imul(a + 3, 7919) + Math.imul(b + 1, 104729) + Math.imul(c + 5, 613)); g(); g(); g(); return g; };
   const SIT = { cafe: 6, food: 12, rest: 12, bar: 6, izak: 14, ramen: 7 }; const DAY = [], tr = u => trade(u.t, u.v)[0], lunchU = mallU.filter(u => canEat(u) && u.v !== 2 || u.t === 'food'), conv = mallU.find(u => u.t === 'conv'), bread = mallU.find(u => u.t === 'shop' && u.v === 5), deli = mallU.find(u => u.t === 'shop' && u.v === 17);
-  const past = (d, n, id, k) => { const r = []; for (let i = 1; i <= n && d - i >= 0; i++) { const e = DAY[d - i][k][id]; if (e) r.push(e); } return r; };
+  /* 前の数日とのつながりは、14日ごとの区切りの中だけで見る。年のはじめから順に計算しなおさなくてすむ */ const KU = 14, kiri = d => d - d % KU;
+  const past = (d, n, id, k) => { const r = []; for (let i = 1; i <= n && d - i >= kiri(d); i++) { const e = DAY[d - i][k][id]; if (e) r.push(e); } return r; };
   function build(d) {
     const D = DAY[d] = { L: {}, N: {}, M: {}, V: {} }, bk = new Map(), room = (u, a, b) => { const m = bk.get(u); let x = 0; if (m) for (let i = Math.floor(a * 2); i < b * 2; i++) x = Math.max(x, m[i] || 0); return (SIT[u.t] || T[u.t].seat) - x; }, take = (u, a, b, n) => { let m = bk.get(u); if (!m) bk.set(u, m = {}); for (let i = Math.floor(a * 2); i < b * 2; i++) m[i] = (m[i] || 0) + n; };
     const best = (l, f) => { let r = null, s = -9; for (const u of l) { const x = f(u); if (x > s) { s = x; r = u; } } return r; };
@@ -37,7 +38,7 @@ root.CROWD = { make(G, { T, rng, trade, mallU, nightU, truck, canEat }) {
     { const g = seed(2, d, 6), l = mix(moms.filter(p => !p.gone), g); for (let i = 0; i < 4 && l.length > 2; i++) if (g() < .62) meet(g, l, 'mama', g() < .4, 3 + Math.floor(g() * 3)); const o = mix(olds.filter(p => !p.gone), g); for (let i = 0; i < 2 && o.length > 1; i++) if (g() < .7) meet(g, o, 'cha', false, 2 + Math.floor(g() * 2)); }
   }
   const reset = () => { DAY.length = 0; };
-  const day = d => { d = Math.max(0, d); while (DAY.length <= d) build(DAY.length); return DAY[d]; };
+  const day = d => { d = Math.max(0, d); if (!DAY[d]) for (let i = kiri(d); i <= d; i++) if (!DAY[i]) build(i); return DAY[d]; };
   // いま同じ場所に(歩いているときは、すぐ近くに)いる連れの数。自分も入れる
   const co = p => { const e = G.cur(p), c = e && e[4]; if (!c || p.act !== e[2] || (p.st === 1 ? p.in : p.to) !== e[1] && !p.tried) return null; let n = 0; for (const id of c.ids) { const q = P[id]; if (q === p || (p.st === 1 ? q.st === 1 && q.in === p.in && q.act === p.act : q.st > 1 && q.to === p.to && Math.abs(q.x - p.x) < 80 && Math.abs(q.y - p.y) < 30)) n++; } return { n, all: c.ids.length, stage: c.n || 0, solo: c.ids.length < 2 }; };
   return { day, reset, co, moms, olds };
