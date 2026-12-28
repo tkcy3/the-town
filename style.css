@@ -84,8 +84,9 @@ body[data-k=c] .wh:before,body[data-k=d] .wh:before{left:0;right:0;top:calc(50% 
 #nm{font:inherit;font-size:19px;width:100%;height:50px;padding:0 12px;border:1px solid var(--sub);border-radius:var(--btnr);background:var(--card);color:var(--ink);user-select:text;-webkit-user-select:text}.main{width:100%;height:50px;background:var(--acc);color:var(--acct);border-radius:var(--btnr);font-size:17px;margin-top:12px}
 
 
-/* 時を飛ぶ。空と季節が早回しで流れる */
-#slip{position:fixed;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .22s;overflow:hidden}#slip.on{opacity:1;pointer-events:auto}#warp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;image-rendering:pixelated}#warp-y{padding:10px 20px;border-radius:7px;background:linear-gradient(180deg,#2b2b2df2 0,#232325f2 49%,#000 49%,#000 51%,#1a1a1cf2 51%);-webkit-text-stroke:0!important;position:relative;font-weight:400;font-family:var(--fd);font-size:44px;color:#fffdf4;paint-order:stroke fill;-webkit-text-stroke:6px #1a130eaa}
+/* 時を飛ぶ。街はそのまま、年月だけが流れる。札はしまっておく */
+body.tobi #cap,body.tobi #got,body.tobi #wx{opacity:0!important;transition:opacity .15s}
+#slip{position:fixed;inset:0;z-index:4;pointer-events:none;display:flex;align-items:flex-start;padding-top:calc(14vh + env(safe-area-inset-top));justify-content:center;opacity:0;transition:opacity .22s;overflow:hidden}#slip.on{opacity:1;pointer-events:auto}#warp-y{padding:10px 20px;border-radius:7px;background:linear-gradient(180deg,#2b2b2df2 0,#232325f2 49%,#000 49%,#000 51%,#1a1a1cf2 51%);-webkit-text-stroke:0!important;position:relative;font-weight:400;font-family:var(--fd);font-size:44px;color:#fffdf4;paint-order:stroke fill;-webkit-text-stroke:6px #1a130eaa}
 
 /* タイトル。駅の、パタパタの案内板 */
 /* 題の字: Jost (Copyright 2020 The Jost Project Authors, SIL Open Font License 1.1) から、使う字だけ */
