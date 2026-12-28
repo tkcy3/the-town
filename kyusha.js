@@ -17,7 +17,7 @@ function clear() { while (undo.length) undo.pop()(); }
 function mae(G) { const S = G.KJ, y = yr(G); if (!S || !isKari(y)) return; for (const p of G.people) for (const k of ['kl', 'cl']) { const i = p[k] ? S.cls.indexOf(p[k]) : -1; if (i >= 0) { const o = p[k]; p[k] = S.cl[i]; undo.push(() => { p[k] = o; }); } } }
 // 予定を組んだあと。使えない場所を、かわりの場所へ
 function ato(G) { const S = G.KJ, y = yr(G); if (!S) return; const o = G.C, m = new Map(); S.waka = 0;
-  if (isKari(y)) { m.set(o.yard, o.hall); for (const k in S.old) m.set(S.old[k], S[k] || S.sci); S.cls.forEach((c, i) => m.set(c, S.cl[i])); } if (isTai(y)) m.set(o.hall, o.yard);
+  if (isKari(y)) { m.set(o.yard, o.hall); for (const k in S.old) m.set(S.old[k], S[k] || S.sci); m.set(o.kasei, S.cl[4]); m.set(o.minna, S.cl[5]); S.cls.forEach((c, i) => m.set(c, S.cl[i])); } if (isTai(y)) m.set(o.hall, o.yard);
   if (isYaku(y)) { const q = G.blds.find(b => b.kind === 'yaku'); for (const p of G.people) if (p.shop && p.shop.b === q && !p.gone) for (const e of p.plan) if (e[1] && e[1].b === q) { e[1] = 'Z'; e[2] = 'k_kari'; } }
   if (m.size) for (const p of G.people) { if (p.gone) continue; let z = 0; for (const e of p.plan) { const v = m.get(e[1]); if (!v) continue; if (e[2] === 'tako' || v === o.yard && G.wea && !/shiki/.test(e[2])) { e[1] = null; z = 1; } else e[1] = v; } if (z) p.plan = p.plan.filter(e => e[1]); }
   wakare(G); }
