@@ -8,7 +8,7 @@ const wx = (a, b) => { let x = Math.imul(a + 11, 374761393) ^ Math.imul(b + 7, 6
 const LIST = [['sotsu', 'nyu', 'hanami'], ['natsu'], ['tsukimi', 'shichi'], ['joya', 'hatsu', 'dondo', 'setsu']];
 const EV = {
   sotsu: { at: 614 }, nyu: { at: 620 }, csotsu: { at: 614 }, cnyu: { at: 620 }, ksotsu: { at: 614 }, knyu: { at: 620 }, dsotsu: { at: 500 }, dnyu: { at: 500 }, esotsu: { at: 566 }, enyu: { at: 566 },
-  nyusha: { at: 586 }, bonen: { at: 1200 }, shinnen: { at: 1134 }, valen: { at: 956 }, white: { at: 956 }, hallo: { at: 985 }, seijin: { at: 606 }, obon: { at: 500 }, hina: { at: 1110 }, kodo: { at: 640 }, haha: { at: 690 }, tana: { at: 1010 }, keiro: { at: 640 }, undo: { at: 625 }, xmas: { at: 1100 }, dousou: { at: 1128 }, shinzen: { at: 647 }, chapel: { at: 660 }, tsuya: { at: 1092 }, sougi: { at: 634 },
+  nyusha: { at: 586 }, bonen: { at: 1200 }, shinnen: { at: 1165 }, valen: { at: 956 }, white: { at: 956 }, hallo: { at: 985 }, seijin: { at: 606 }, obon: { at: 500 }, hina: { at: 1110 }, kodo: { at: 640 }, haha: { at: 690 }, tana: { at: 1010 }, keiro: { at: 640 }, undo: { at: 625 }, xmas: { at: 1100 }, dousou: { at: 1128 }, shinzen: { at: 647 }, chapel: { at: 660 }, tsuya: { at: 1092 }, sougi: { at: 634 },
   hanami: { c: 1, at: 770, u: 'jinja', act: 'hana', t: 11.2, sp: 1.4, stay: 1.7, pr: .7, pn: 5, so: .2 },
   natsu: { c: 1, at: 1150, u: 'jinja', act: 'ennichi', t: 17.6, sp: 1.5, stay: 1.9, pr: .96, all: 1, pn: 12, so: .5 },
   tsukimi: { c: 1, at: 1170, u: 'otera', act: 'tsuki', t: 18.7, sp: .7, stay: 1.1, pr: .5, pn: 4, so: .25 },
