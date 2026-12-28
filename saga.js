@@ -1,0 +1,20 @@
+// 人と場所の検索。ひらがな、カタカナ、漢字、ローマ字のどれで入れても、よみのローマ字にそろえてくらべる。変換の途中(「ほs」)でも当たる
+(function (root) {
+'use strict';
+const T = {}; 'あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo ぁa ぃi ぅu ぇe ぉo ゔvu'.split(' ').forEach(e => { T[e[0]] = e.slice(1); });
+const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)), rom = s => { let o = ''; s = hira(s.normalize('NFKC').toLowerCase()); for (const c of s) { if (/[ゃゅょ]/.test(c)) { const v = { ゃ: 'a', ゅ: 'u', ょ: 'o' }[c]; o = /(sh|ch|j)i$/.test(o) ? o.slice(0, -1) + v : /i$/.test(o) ? o.slice(0, -1) + 'y' + v : o + 'y' + v; } else if (/[ぁぃぅぇぉ]/.test(c) && /[aiueo]$/.test(o)) o = o.slice(0, -1) + T[c]; else o += c === 'っ' ? '' : c === 'ー' ? '' : T[c] || c; } return o; };
+// つづりのゆれをそろえる(hosino と hoshino、おおの と Ono)
+const nor = s => s.replace(/[\s'’・,.\-]/g, '').replace(/sy(?=[auo])/g, 'sh').replace(/[tc]y(?=[auo])/g, 'ch').replace(/[zj]y(?=[auo])/g, 'j').replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu').replace(/hu/g, 'fu').replace(/cfu/g, 'chu').replace(/sfu/g, 'shu').replace(/[zd]i/g, 'ji').replace(/du/g, 'zu').replace(/m(?=[bp])/g, 'n').replace(/tch/g, 'ch').replace(/([^aiueo\u3000-\u9fff])\1/g, '$1').replace(/o[uo]+/g, 'o').replace(/oh(?![aiueoy])/g, 'o').replace(/uu+/g, 'u');
+// 場所の名前の漢字の、よみ
+const Y = {}; '市民病院=しみんびょういん 病院=びょういん 待合室=まちあいしつ 診察室=しんさつしつ 病室=びょうしつ 看護師=かんごし 部屋=へや 赤=あか 園庭=えんてい 園=えん 散歩=さんぽ 里=さと 玄関=げんかん 食堂=しょくどう 職員室=しょくいんしつ 理科室=りかしつ 図書室=としょしつ 図書館=としょかん 家庭科室=かていかしつ 音楽室=おんがくしつ 図工室=ずこうしつ 教室=きょうしつ 体育館=たいいくかん 校庭=こうてい 小学校=しょうがっこう 中学校=ちゅうがっこう 高校=こうこう 学校=がっこう 仮校舎=かりこうしゃ 保育園=ほいくえん 幼稚園=ようちえん 自転車=じてんしゃ 小=ちい 電動車=でんどうしゃ 八百屋=やおや 豆腐=とうふ 肉=にく 魚=さかな 定食=ていしょく 床屋=とこや 和菓子=わがし 中華=ちゅうか 料理=りょうり 歯医者=はいしゃ 銭湯=せんとう 市役所=しやくしょ 仮庁舎=かりちょうしゃ 窓口=まどぐち 会議室=かいぎしつ 事務室=じむしつ 児童公園=じどうこうえん 公園=こうえん 神社=じんじゃ 寺=でら 交番=こうばん 川=かわ 土手=どて 喫茶店=きっさてん 喫茶=きっさ 甘味=かんみ 本屋=ほんや 花屋=はなや 本=ほん 花=はな 駅前=えきまえ 駅=えき 地下鉄=ちかてつ 地下街=ちかがい 地下=ちか 広場=ひろば 改札=かいさつ 休憩室=きゅうけいしつ 役員室=やくいんしつ 室=しつ 広=ひろ 薬局=やっきょく 服=ふく 時計=とけい 文具=ぶんぐ 熱帯魚=ねったいぎょ 雑貨=ざっか 電器=でんき 家具=かぐ 美容室=びようしつ 映画館=えいがかん 焼肉=やきにく 焼=や 居酒屋=いざかや 炉=ろ 小児科=しょうにか 牛丼=ぎゅうどん 接骨院=せっこついん 会館=かいかん 機械室=きかいしつ 持=も 帰=かえ 古本=ふるほん 提灯=ちょうちん 横丁=よこちょう 遊=あそ 角=かど 商店街=しょうてんがい 店舗=てんぽ 店=みせ 居間=いま 直=なお 家=いえ 屋=や 夕=ゆう'.split(' ').forEach(e => { const [a, b] = e.split('='); Y[a] = b; });
+const re = new RegExp(Object.keys(Y).sort((a, b) => b.length - a.length).join('|'), 'g'), yomi = s => s.replace(re, w => Y[w]);
+// ほかの呼び名
+const ALT = [[/床屋/, '理容 散髪 さんぱつ りよう'], [/歯医者/, '歯科 しか'], [/薬局/, '薬屋 くすりや ドラッグ'], [/銭湯/, '風呂 おふろ ふろや'], [/本屋/, '書店 しょてん'], [/交番/, '警察 けいさつ 派出所 はしゅつじょ おまわり'], [/喫茶/, 'カフェ 珈琲'], [/コーヒー/, 'カフェ'], [/診察室/, '病院 びょういん'], [/ファミレス/, 'レストラン'], [/だがし/, '駄菓子 おかし'], [/魚屋/, 'さかなや'], [/中華/, 'ちゅうか ラーメン'], [/映画/, 'シネマ'], [/川の土手/, '河原 かわら'], [/児童公園/, '公園 こうえん'], [/つばめ/, '老人ホーム ろうじんほーむ'], [/チャペル/, '結婚式 けっこんしき'], [/ゆうなぎ会館/, '葬式 そうしき'], [/美容室/, '床屋 びようしつ']];
+const key = s => { s = String(s || ''); return [nor(rom(yomi(s)))]; }, alt = s => ALT.filter(a => a[0].test(s)).flatMap(a => a[1].split(' ')).map(w => nor(rom(yomi(w))));
+const nameKey = (s, N) => s ? nor(rom(N && N[s] ? N[s] : s)) : '';
+// 入れた文字のしらべ方。k: よみ、w: もとの字
+const query = q => { q = q.normalize('NFKC').trim(); return { q, w: q.replace(/\s/g, ''), k: nor(rom(yomi(q))) }; };
+// 0=はじめから一致 1=名の頭 2=途中 9=ちがう。漢字が残っているときは、字でもくらべる
+const hit = (Q, raw, keys, mid) => { let b = 9; if (Q.w && raw) { const i = raw.replace(/\s/g, '').indexOf(Q.w); if (i === 0) b = 0; else if (i > 0) b = 1.5; } if (Q.k && b) keys.forEach((k, j) => { if (!k) return; const i = k.indexOf(Q.k); if (i === 0) b = Math.min(b, k === Q.k ? 0 : .2 + (j ? .5 : 0)); else if (i > 0 && Q.k.length > 2 && /[aiueon]/.test(k[i - 1]) && (mid == null || j < mid)) b = Math.min(b, 3); }); return b; };
+root.SAGA = { rom, nor, yomi, key, alt, nameKey, query, hit };
+})(typeof window !== 'undefined' ? window : globalThis);
