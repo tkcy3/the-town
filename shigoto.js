@@ -1,0 +1,23 @@
+// オフィスビルで働く人と、お店で働く人の人生。入社、昇進、結婚の報告、赤ちゃん、表彰、最後の日。会社の部屋で、同僚が集まる
+/* 街の外に住む人は、街で見られるのは仕事のことだけ。どの出来事があるか、日どり、割合は作りもの */
+(function (root) {
+'use strict';
+let h1 = null; const K = () => root.KOYOMI, r = (p, j) => h1(p.id * 7 + j, 919 + (p.bk || 0) * 13), day = (y, m, d) => { const k = K(); let n = k.no(y, m, d); for (let i = 0; i < 14 && (k.off(y, n) || k.ev(y, n)); i++) n++; return n; }, mae = (y, m, d) => { const k = K(); let n = k.no(y, m, d); for (let i = 0; i < 14 && (k.off(y, n) || k.ev(y, n)); i++) n--; return n; };
+const on = p => p.kind === 'work' && p.work && p.work.kn && typeof p.home !== 'object' || p.kind === 'staff' && p.shop && p.w0 && !p.tl;
+// 年表に足す。b=生まれた年、w=来た年、z=去る年
+function life(p, b, w, z, l) { if (!on(p) || !K()) return; const add = (y, n, k, v) => { if (y >= 1975 && y < 2076 && n >= 0) l.push({ y, n, k, v }); };
+  if (p.kind === 'staff') { add(w, day(w, 1, 8), 'smise'); if (z - w > 1) add(z - 1, mae(z - 1, 12, 27), 'slast'); return; }
+  const c = p.work.kn, fe = p.fe; add(w, (() => { const k = K(); let n = k.no(w, 4, 1); while (k.off(w, n)) n++; return n; })(), w - b < 27 ? 'ksha' : w === p.work.kf ? 'kbil' : 'kten', c); /* 会社ごと移ってきた年は、入社ではなく引っこし */
+  { const y = w + 3 + (r(p, 1) * 4 | 0), a = y - b; if (y < z - 1 && a > 27 && r(p, 2) < .8) add(y, day(y, 10, 1 + (r(p, 11) * 12 | 0)), 'ksho', a < 34 ? 'shu' : a < 42 ? 'kak' : a < 51 ? 'kac' : 'buc'); }
+  { const y = b + 26 + (r(p, 3) * 10 | 0); if (r(p, 4) < .7 && y > w && y < z - 1) { add(y, day(y, 6, 10 + (r(p, 5) * 12 | 0)), 'kkek'); const q = y + 1 + (r(p, 6) * 2 | 0); if (q < z && r(p, 7) < .75) { const n = day(q, fe ? 9 : 5, 8 + (r(p, 8) * 18 | 0)); add(q, n, fe ? 'ksan' : 'kaka', fe ? null : root.MIND.give(q, r(p, 9) < .5 ? 1 : 0, p.id * 3 + 7, p.fam, new Set())); } } }
+  if (z - w > 10) add(w + 10, day(w + 10, 11, 1 + (r(p, 10) * 27 | 0)), 'k10'); if (z - b < 60) add(z, mae(z, 3, 31), 'ksai', c); }
+// ---------- その日の場面 ----------
+const at = (p, t) => { let e = p.plan[0]; for (const q of p.plan) if (q[0] <= t) e = q; return e; };
+function hi(p, u) { p.off = 0; p.fz = 1; p.zai = 0; const h = p.home; p.plan = [[4.5, h, ''], [8.35, u, 'desk'], [12, u, 'bento'], [12.9, u, 'desk'], [18.3, h, '']]; }
+/* 部屋の人が集まって、まん中の人に拍手する */ function atsu(G, p, u, t, d, k, v) { const F = root.FUSHI.u; hi(p, u); /* 同じ部屋で重なったら、ひとりずつ順に */ for (let i = 0; i < 6 && G.people.some(q => q !== p && !q.gone && q.fz && q.plan.some(e => e[1] === u && e[2] === 'k_mae' && Math.abs(e[0] - t) < d + .04)); i++) t += d + .05; p.plan.push([t, u, 'k_mae'], [t + d, u, 'desk']); p.plan.sort((a, b) => a[0] - b[0]); F.flag(p, t, t + d, k, v); let n = 0; for (const q of G.people) { if (q === p || q.gone || q.fz || !q.plan || !q.plan.length || n > 9) continue; const e = at(q, t + .1), z = q.plan[q.plan.indexOf(e) + 1]; if (!e || e[1] !== u || e[0] > t || z && z[0] < t + .2) continue; q.nk = n++; q.plan.push([t, u, 'k_haku'], [t + Math.min(d, z ? z[0] - t : d) - .02, u, 'desk']); q.plan.sort((a, b) => a[0] - b[0]); F.flag(q, t, t + d, k === 'ksai' || k === 'ksan' ? 'kokuri' : k === 'ksha' || k === 'kten' ? 'kmuka' : 'kiwai', p.giv); } }
+const asa = (G, p, e) => { if (p.work) atsu(G, p, p.work, 9.1, .45, e.k, e.k === 'ksha' || e.k === 'kten' ? root.TEXT.nm(e.v) : e.k === 'ksho' ? root.TEXT.t('jin.ys.' + e.v) : e.v || ''); }, yu = (G, p, e) => { if (p.work) atsu(G, p, p.work, 17.3, .5, e.k, e.v ? root.TEXT.nm(e.v) : ''); };
+const mise = (G, p, e) => { const u = p.shop; if (!u || u.gone || u.b.gone) return; u.rest = 0; p.off = 0; p.fz = 1; const h = p.home; if (!p.plan.some(q => q[1] === u && q[0] < 14 && q[2] === 'staff')) p.plan = [[4.5, h, ''], [10.2, u, 'staff'], [13.4, u, 'bento'], [14.1, u, 'staff'], [19.4, h, '']]; const s = p.plan.find(q => q[1] === u && q[2] === 'staff')[0]; root.FUSHI.u.flag(p, s, s + 2.4, e.k, ''); };
+const SC = { kbil: (G, p, e) => { const u = p.work; if (!u) return; hi(p, u); root.FUSHI.u.flag(p, 8.6, 10.5, 'kbil', root.TEXT.nm(e.v)); }, ksha: asa, kten: asa, ksho: asa, kkek: asa, k10: asa, ksan: yu, ksai: yu, smise: mise, slast: mise, kaka: (G, p, e) => { const u = p.work; if (!u) return; hi(p, u); p.plan = [[4.5, p.home, ''], [8.35, u, 'desk'], [12, u, 'bento'], [12.9, u, 'desk'], [14.3, u, 'k_mae'], [14.75, p.home, '']]; p.hur = 14.75; root.FUSHI.u.flag(p, 14.3, 14.75, 'kaka', e.v); } };
+const spot = (u, p, k) => p.act === 'k_mae' ? [u.w >> 1, -1, [0, 1, 0, 5, 0][k % 5], 0, 0] : [Math.max(5, Math.min(u.w - 6, (u.w >> 1) + [-13, 13, -22, 22, -31, 31, -40, 40, -49, 49][(p.nk || 0) % 10])), -(p.nk % 2), [11, 5, 11, 10][k % 4], p.nk % 2, 0];
+root.SHIGOTO = { on, life, SC, spot, init: h => { h1 = h; } };
+})(typeof window !== 'undefined' ? window : globalThis);
