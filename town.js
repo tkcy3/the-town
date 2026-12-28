@@ -49,7 +49,7 @@ function make(opt) {
   const mall = { 1: [null, null, [['cafe', 1], ['conv', 0], ['shop', 2], ['shop', 14]], 96], 2: [['shop', 5], ['shop', 4], [['shop', 8], ['shop', 17], ['shop', 18]]], 3: [['shop', 0], ['shop', 12], [['shop', 15], ['shop', 10], ['shop', 7]]], 4: [['shop', 3], ['shop', 16], [['shop', 13], ['shop', 9], ['shop', 6]]], 5: [['shop', 1], ['shop', 11], [['gym', 0], ['shop', 20], ['shop', 21]]], 6: [['food', 0], ['food', 1], [['rest', 0], ['food', 3]]], 7: [['game', 1], ['cafe', 2], [['cine', 1]]] };
   const row = (b, f, x, l) => { for (const [t, v] of l) { unit(b, t, f, x, v); x += T[t].w; } };
   for (const f in mall) { const [a, c, r, x] = mall[f]; if (a) row(A, +f, 0, [a]); if (c) row(A, +f, 64, [c]); row(A, +f, x || 104, r); }
-  for (let f = 1; f < MF; f++) { const sx = 87 + (f % 2 ? 0 : 1); for (const [d, o] of [[1, 0], [-1, 8]]) { const e = { b: A, f, x: A.x + (sx + o) * SEG, d }; G.escs.push(e); A.escs.push(e); } }
+  for (let f = 1; f < MF; f++) { const sx = f === 1 ? 79 : 87 + (f % 2 ? 0 : 1); for (const [d, o] of [[1, 0], [-1, 8]]) { const e = { b: A, f, x: A.x + (sx + o) * SEG, d }; G.escs.push(e); A.escs.push(e); } }
 
   // ---------- 街B: 駅前の夜の街と、タワーマンション ----------
   const BX = 6100, STB = BX + 60; let nx = STB + 560; const small = [];
