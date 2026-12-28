@@ -56,7 +56,7 @@ const KO = [[1958, 1349], [1968, 938], [1981, 1192], [2012, 676], [2024, 594], [
 const pupils = y => { let i = 0; while (i < KO.length - 2 && y > KO[i + 1][0]) i++; const [a, b] = [KO[i], KO[i + 1]]; return Math.round((a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0])) / 1192 * 12); };
 // ---------- 年をかえる ----------
 const gone = p => { p.gone = 1; p.era = ''; p.home = p.o = 'Z'; p.keep = p.shop = null; p.kl = null; };
-function set(G, y) { const E = G.E0, on = y !== Y0, M = root.MIND; G.year = y; G.eraOn = on;
+function set(G, y) { const E = G.E0, on = y !== Y0, M = root.MIND; G.year = y; root.ART.WEAR.y = y; G.eraOn = on;
   for (const [p, b] of E.base) Object.assign(p, b); for (const [u, b] of E.ub) { u.v = b.v; if (b.h) u.h = b.h; u.folk = b.folk.slice(); u.gone = 0; if (u._c) u._c = null; u.hs = b.hs; G.dirty.add(u); }
   /* 学校の子は、4月から翌年の3月までを一つの学年として、次の子にかわる。6歳になる年度は、まだ園に行っている年なので、学校にはいない */ const sy = G._sy = root.GAKKO.nend(G); for (const p of E.slots) if (p.kind === 'pupil') { const k = p.kid ? 'pupil' : 'teen', [lo, hi] = SPAN[k], n = hi - lo + 1, b0 = Y0 - Math.max(lo, Math.min(hi, p.age)), s = Math.floor((sy - b0 - lo) / n), b = b0 + s * n, o = root.OSANA && root.OSANA.idn(p.id, s); p.age = y - (o && o.bn.y === b + 1 ? b + 1 : b); p.w0 = b + (k === 'pupil' ? 7 : lo); p.w1 = b + hi + 2; p.bk = s; p.era = on ? k : ''; p.old = 0; if (s) { const q = E.sn.get(p.id + '_' + s); if (q) { p.fam = q[0]; p.giv = q[1]; p.mind = q[2]; p.look = q[3]; p.name = p.fam + ' ' + p.giv; } } if (sy - b < 7) { p.gone = 1; p.kl = null; } else if (k === 'teen' && E.classes.length > 6) p.kl = E.classes[4 + sy - b - 13]; }
   if (on) { for (const p of G.people) if (p.kind === 'tour') p.gone = y < 2010 ? 1 : 0;

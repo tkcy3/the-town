@@ -37,6 +37,6 @@ function doing(p, G) { GN = G; const m = G.min, late = m > 1170 || m < 200, l = 
   const c = G.co(p), w = (c && c.stage > 1 ? t('co.stage', { n: c.stage }) : '') + (c && c.n < 2 && c.solo && /food|rest|ramen|bar|izak/.test(u.t) ? t('co.one') : heads(c)); if (p.act === 'mama' || p.act === 'cha') return on(t('pun.com') + N(p.act, { co: heads(c), food: food || '' }));
   if (food) return on((w && t('pun.com')) + w + N(DRINK[e[0]] ? 'drink' : u.t === 'cafe' ? 'cafe' : 'eat', { food })); return on((w && t('pun.com')) + w + (u.t === 'shop' && t('at.' + TOWN.SK[u.v]) || t('at.' + u.t + u.v) || t('at.' + u.t))); }
 const next = (p, G) => { const r = G.next(p); return r ? t('now.next', { h: r[0] }) : t('now.noNext'); };
-const doing1 = (p, G) => { const a = doing(p, G); return p.off && p.st === 1 && p.in && p.in.t !== 'home' ? t('yasumi.in', { a }) : a; };
+const doing1 = (p, G) => { const a = doing(p, G); return p.off && !p.hare && p.hs !== 'hi' && p.st === 1 && p.in && p.in.t !== 'home' ? t('yasumi.in', { a }) : a; };
 root.LIFE = { shop: shopName, SCENES, doing: (p, G) => { const a = doing1(p, G), b = root.TEMO.say(p, G, t); return b ? a + b : a; }, next, title: id => t('scene.' + id)[0], line: id => t('scene.' + id)[1], now: (u, G) => { P = G.people; return SCENES.filter(s => s[1] && s[1](u, G)); } };
 })(typeof window !== 'undefined' ? window : globalThis);
