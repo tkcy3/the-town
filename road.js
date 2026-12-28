@@ -7,7 +7,7 @@ const SU = .17, CYC = 23, K = 30, UN = 2.3; // 信号ひとまわりの秒数。
 const roads = G => G.D && G.D.roads || [];
 // ---------- 信号 ---------- 時刻だけで決まる。p=歩く人(2青 1点滅 0赤) s=横道の車が進める m=表の道(2青 1黄 0赤)
 const walkDay = G => !G.wea && !G.weekend();
-function sig(G) { const m = G.min; { const s = roads(G).find(r => r.sig); if (s && root.BUS.kuru(G, s.x)) return { p: 0, s: 0, m: 2 }; } if (walkDay(G)) for (const [a, b, g] of G.E.sig) if (m >= a && m < b) return g ? { p: 2, s: 0, m: 2 } : { p: 0, s: m > a + 1 && m < b - .6 ? 1 : 0, m: m < a + .7 ? 1 : 0 }; const c = G.el(G.abs()) % CYC; return { p: c < 12 ? 2 : c < 14 ? 1 : 0, s: c > 15.4 && c < 20.6 ? 1 : 0, m: c < 14 ? 2 : c < 15.2 ? 1 : 0 }; }
+function sig(G) { const m = G.min; { const s = roads(G).find(r => r.sig); if (s && root.BUS.kuru(G, s.x)) return { p: 0, s: 0, m: 2 }; } if (walkDay(G)) for (const [a, b, g] of G.E.sig) if (m >= a && m < b) return g ? { p: 2, s: 0, m: 2 } : { p: 0, s: m > a + 1 && m < b - .6 ? 1 : 0, m: m < a + .7 ? 1 : 0 }; /* 今を見ているあいだも、信号はふだんの間かくで変わる */ const c = G.el(G.abs()) * (G.ima ? 65 : 1) % CYC; return { p: c < 12 ? 2 : c < 14 ? 1 : 0, s: c > 15.4 && c < 20.6 ? 1 : 0, m: c < 14 ? 2 : c < 15.2 ? 1 : 0 }; }
 // 歩く人が、赤で止まるか。横道に入る手前だけ
 function hold(G, p, v) { if (p.x < G.D.x || p.y > 3 || p.b >= 0) return false; const d = p.tx > p.x ? 1 : -1, o = 5 + p.id % 4 * 5; for (const r of roads(G)) { if (!r.sig) continue; const e = d > 0 ? r.x - p.x : p.x - r.x - r.w; if (e < 0 || e - v > o || (p.tx - p.x) * d < e) continue; if (sig(G).p < 2) return true; } return false; }
 // ---------- 車 ----------

@@ -48,6 +48,6 @@ function outside(h) { const { G, V, L, box, tint, dk, vis, nf, n, tk, m, tree, c
 } }
 }
 function bus(h) { const { G, vis } = h, x = G.D.bus; if (G.D.koen.gone || !vis(x - 60, 40, 1100, 60)) return;
-    const k = G.busT(G.min); if (k >= 0 && k < 5) { const s = k < 1.7 ? (1 - k / 1.7) ** 2 : k < 3.3 ? 0 : ((k - 3.3) / 1.7) ** 2, X = Math.round(x - 30 + s * 900), go = k > 3.3, open = k > 1.8 && k < 3.2, n = Math.floor(G.min / 16); root.BUS.body(h, X, 0, -1, { open, n, hs: [] }); void go; } }
+    let k = G.busT(G.min); if (G.ima && k >= 0) k = k < 1.7 ? Math.max(0, 1.7 - (1.7 - k) * 65) : k > 3.3 ? 3.3 + (k - 3.3) * 65 : k; if (k >= 0 && k < 5) { const s = k < 1.7 ? (1 - k / 1.7) ** 2 : k < 3.3 ? 0 : ((k - 3.3) / 1.7) ** 2, X = Math.round(x - 30 + s * 900), go = k > 3.3, open = k > 1.8 && k < 3.2, n = Math.floor(G.min / 16); root.BUS.body(h, X, 0, -1, { open, n, hs: [] }); void go; } }
 root.SUB = { bus, floor, roof, snow, outside, SPOT, dog, KIND: { villa: 1 } };
 })(typeof window !== 'undefined' ? window : globalThis);
