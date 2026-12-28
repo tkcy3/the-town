@@ -104,7 +104,7 @@ function make(opt) {
     const T1 = runT(XZ - xs[far]); PH = [['run', XZ, xs[far], T1, VM]]; for (let i = far; i > 0; i--) PH.push(['stop', LINE_[i], -1, DB], ['run', xs[i], xs[i - 1], RT[i - 1], VS[i - 1]]); PH.push(['stop', LINE_[0], -1, DA]); for (let i = 1; i <= far; i++) PH.push(['run', xs[i - 1], xs[i], RT[i - 1], VS[i - 1]], ['stop', LINE_[i], 1, DB]); PH.push(['run', xs[far], XZ, T1, VM]); NT = Math.ceil(PH.reduce((a, p) => a + p[3], 0) / H); };
   G.lay(['A', 'B', 'C', 'D']);
   for (let i = 0; i < NT; i++) G.trains.push({ i, on: false, t: 0, x: XZ, dir: -1, pax: [], door: 0, stop: null, mark: [], seed: i * 7 }); let nextTrain = 0, tk1 = 0;
-  G.service = m => m < 60 || m >= 285;
+  /* 始発は5時ごろ */ G.service = m => m < 60 || m >= 297;
 
   // ---------- 人 ----------
   function person(o) { const p = Object.assign({ id: G.people.length, st: 0, b: -1, f: 1, x: 0, y: 0, z: 0, legs: [], in: null, ph: 0, dir: 1, k: 0, spd: 42 + R() * 16, look: Math.floor(R() * 4096), name: pick(FAM) + ' ' + pick(GIV), pos: 0, plan: [], home: 'Z' }, o); p.z = p.id % 3; p.o = p.home; G.people.push(p); return p; }
