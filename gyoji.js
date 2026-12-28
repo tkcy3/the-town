@@ -1,7 +1,7 @@
 // 街の行事のつづき。入社式、忘年会と新年会、バレンタインとホワイトデー、ハロウィン。式の作法より、だれとだれが会うかを見る日
 (function (root) {
 'use strict';
-const A = root.ART, { C } = A, yr = G => G.year || 2026, IS = /^(nyusha|bonen|shinnen|valen|white|hallo|obon|xmas|hina|kodo|tana|keiro|undo|haha)$/, is = k => IS.test(k || ''), cyc = (a, k) => a[((k % a.length) + a.length) % a.length];
+const A = root.ART, { C } = A, yr = G => G.year || 2026, IS = /^(nyusha|bonen|shinnen|valen|white|hallo|obon|xmas|hina|kodo|tana|keiro|undo|haha|chichi)$/, is = k => IS.test(k || ''), cyc = (a, k) => a[((k % a.length) + a.length) % a.length];
 let h1 = null; const r = (p, G, k) => h1(p.id * 7 + k, G.day * 5 + 9);
 // 集まるのをやめた年。忘年会と新年会の実施は、2020年に5.6%まで下がった(東京商工リサーチ)
 const days = (K, y) => { const e = {}, on = n => { while (K.off(y, n)) n++; return n; }, w = (n, d) => n + (d - K.at(y, n).w + 7) % 7, set = (k, n, no) => { if (!no) e[k] = n; };
@@ -42,7 +42,7 @@ function hallo(G, S) { const y = yr(G), Y = G.C.yard, st = G.JN.eki, sh = G.C.ho
   /* 店の人も、その日は仮装で店に出る */ if (y > 2005) for (const p of G.people) if (!p.gone && (p.shop || p.keep) && /^(mise|conv|rest|food|cafe|izak|kara|shop|game)$/.test((p.shop || p.keep).t) && !(p.cr && /doc|eis|ju/.test(p.cr.role)) && r(p, G, 8) < (y < 2012 ? .3 : .6)) kita(p);
   /* 組ごとに、通りを行ったり来たりしながら店を回る */ for (let g = 0; g < ng; g++) { const l = kids.slice(g * 4, g * 4 + 4), m = ma[g]; if (l.length < 2) break; const all = m ? [m, ...l] : l, c = { ids: all.map(p => p.id) }, n = sh.length, s0 = g * 3 % n, dir = g & 1 ? -1 : 1, st0 = [...Array(6)].map((_, j) => sh[((s0 + dir * j * (j % 2 ? 2 : 1)) % n + n) % n]), j0 = g % 4 * .07; if (m && y > 2008 && g % 2) kita(m); all.forEach((p, i) => { p.pace = 38; p.tug = 1; p.fo = [0, 8, -8, 15, -15][i]; p.gi = i; const x = [], t = t0 + j0 - mins(hx(G, p), st0[0].x, 38); st0.forEach((u, j) => { if (j && u === st0[j - 1]) return; x.push([(j ? t0 + j0 + j * .3 : t) + i * .004, u, p.kid ? 'v_oka' : 'v_tsuki', 0, c]); }); x.push([t0 + 1.85 + g * .02, Y, 'v_foto', 0, c], [t0 + 3 + g * .06, p.home, '']); if (p.kid) kita(p); cut(p, Math.min(we ? 12.5 : 15.3, t - .05), t0 + 3.4, x); }); }
   if (y < 2010 || y === 2021) return; /* 夜は大人。駅前に集まって写真をとり、夜の街へ */ S.busy = 1; const v = G.units.filter(u => /^(izak|kara|bar|conv|rest|cafe|food)$/.test(u.t) && open(u) && /[ABC]/.test(u.b.town)), l = root.IWAI.yobu(G, y < 2012 ? 14 : [...G.IW.hata, ...G.IW.hat2], 23, 'kaso'); if (v.length) l.forEach((p, i) => { p.gi = i; p.pace = 42; const q = i >> 2, a = 17 + q * .09, c = { ids: l.slice(q * 4, q * 4 + 4).map(e => e.id) }; put(G, p, wear(p, 'cos', y), [[a + i % 4 * .01, q % 3 === 2 ? Y : st, 'v_kaso', 0, c], [a + 1.6, v[(q * 5 + y) % v.length], 'v_kaso', 0, c], [a + 2.6, q % 3 ? st : Y, 'v_kaso', 0, c], [a + 4, v[(q * 7 + 3 + y) % v.length], 'v_kaso', 0, c], [22.4 + q * .05, 'Z', '']]); }); }
-const PL = { nyusha, bonen: nomi, shinnen: nomi, valen, white: valen, hallo, obon: (G, S) => { S.U = G.C.otera; }, xmas: () => {}, hina: () => {}, kodo: () => {}, tana: () => {}, keiro: () => {}, undo: () => {}, haha: () => {} }; /* お盆とクリスマスの中身は fushi.js */
+const PL = { nyusha, bonen: nomi, shinnen: nomi, valen, white: valen, hallo, obon: (G, S) => { S.U = G.C.otera; }, xmas: () => {}, hina: () => {}, kodo: () => {}, tana: () => {}, keiro: () => {}, undo: () => {}, haha: () => {}, chichi: () => {} }; /* お盆とクリスマスの中身は fushi.js */
 function plan(G, k) { const S = G.GY = { U: null, pr: [] }; PL[k](G, S); }
 // ---------- 立つ場所 ----------
 // 初もうでの巫女さんは、高校生のアルバイト
