@@ -182,3 +182,5 @@ html[lang=en] #kinl i{font-size:13px}
 #spd button[aria-pressed=true],#spd button.at{background:var(--keyon);color:var(--keyont)}#spd button.at{outline:2px solid var(--keyt);outline-offset:-2px}
 #b-fast{touch-action:none}
 #lflist span small{display:block;font-size:13px;color:var(--sub);line-height:18px;margin-top:2px}
+#cap.mini #name{width:38px;padding:0 0 0 10px;letter-spacing:1.2em}
+#cap.mini #cap1,#cap.mini #cap2{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#cap.mini #cap1{line-height:21px}#cap.mini #cap2{line-height:19px}

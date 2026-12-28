@@ -13,7 +13,7 @@ const shinOf = (G, p) => p.tl && p.kind === 'home' ? SHIN.map(([a, b]) => { cons
 // 建物を貸している大家さん。歯医者さんの上、店をたたんで一階を貸した家
 const OOYA = { s10: 1975, s5: 2004, s3: 2015 }, ooya = (G, p) => { if (!p.tl || p.gone || p.kind !== 'home') return false; const y = OOYA[p.tl.k], f = p.home && p.home.folk; return !!(y && yr(G) >= y && f && p.age > 30 && f[0] === p); };
 // 誕生日などは、若者たちの一生が決まってから
-function fin(G) { const E = G.E0; shin(G); for (const p of E.list) if (p.mae != null) p.bn = G.people[p.mae].bn;
+function fin(G) { const E = G.E0; shin(G); for (const p of E.list) if (p.mae != null) { p.bn = G.people[p.mae].bn; /* 早生まれの人の年も、年齢のもとに合わせる */ p.tl.born = p.bn.y; }
   for (const p of E.list) if (!p.bn) p.bn = { y: p.tl.born, m: 4 + (p.id * 7 % 9), d: 1 + p.id * 11 % 28 }; for (const p of G.KK.waka) p.fam0 = p.fam; }
 // その年の苗字。結婚した次の年から変わる(結婚した年は、式の日まで旧姓)
 function set(G, y) { for (const p of G.KK.waka) { p.fam = p.fam0; p.kyu = ''; if (p.yk.f && p.tsu != null && p.wed && y > p.wed) { p.fam = G.people[p.tsu].fam0; p.kyu = p.fam0; } p.name = p.fam + ' ' + p.giv; if (p.ato != null && y >= p.atoY) p.gone = 1; } }
