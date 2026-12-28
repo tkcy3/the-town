@@ -79,8 +79,8 @@ function fig(b, pose) {
   if (b.pt === 17) { const a = pose === 11 || pose === 7 ? -2 : 0, L = sit ? 4 : 8; R(ex - 1, sh + 2 + a, 2, L - 2, 'c'); R(ex, sh + 4 + a, 1, L - 5, 'x'); R(tx - 1, sh + 2, 1, L - 1, 'c'); R(tx - 1, sh + 5, 1, 2, 'x'); g[sh + 2 + a][ex + 1] = 's'; R(tx - 1, sh, tw + 2, 2, 'w'); R(ex - 1, sh + 2, 1, 1, 'w'); }
   // 頭
   const hd = HEAD[b.h], lean = pose === 8 ? 1 : pose === 9 ? -1 : 0; A(x + (hd[0].length > 4 || b.h === 'hat' ? -1 : 0) + lean, top, hd);
-  { const X0 = x + (hd[0].length > 4 || b.h === 'hat' ? -1 : 0) + lean, sr = hd.map((r, i) => r.includes('s') ? i : -1).filter(i => i >= 0).slice(1).slice(-2); if (!/^obake/.test(b.h)) for (const i of sr) { let n = 0; const all = hd[i].split('s').length - 1; for (let c = 0; c < hd[i].length; c++) if (hd[i][c] === 's' && (n++ > 0 || all < 3)) { const G = g[top + i]; if (G && G[X0 + c] === 's') G[X0 + c] = 'u'; } } }
-  R(tx + (tw > 5 ? 1 : 0), sh - 1, 4, 1, 'm');
+  const X0 = x + (hd[0].length > 4 || b.h === 'hat' ? -1 : 0) + lean, sr = hd.map((r, i) => r.includes('s') ? i : -1).filter(i => i >= 0).slice(1).slice(-2), kao = !/^obake/.test(b.h); if (kao) for (const i of sr) for (let c = 0; c < hd[i].length; c++) if (hd[i][c] === 's') { const G = g[top + i]; if (G && G[X0 + c] === 's') G[X0 + c] = 'u'; }
+  R(tx + (tw > 5 ? 1 : 0), sh - 1, 4, 1, 'm'); /* あごの下まで。マスクのない人は、えりの色のまま */ if (kao && sr.length) { const r0 = hd[sr[0]], a0 = r0.lastIndexOf('s'); for (let c = a0 - 2; c <= a0; c++) if (g[sh - 1] && g[sh - 1][X0 + c] === 'm') g[sh - 1][X0 + c] = 'v'; }
   const hx = x + (hd[0].length > 4 || b.h === 'hat' ? -1 : 0) + lean, ey = top + (kid ? 2 : 2); if (b.gl) { for (let i = 0; i < 3; i++) { const o = hx + hd[0].length - 1 - i; if (g[ey][o] === 's' && i < 2) { g[ey][o] = 'k'; break; } } } if (b.bd) { const w = hd[4] ? hx + hd[4].lastIndexOf('s') : 0; if (hd[4]) { g[top + 4][w] = 'h'; g[top + 4][w - 1] = 'h'; } }
   // 持ちもの
   if (!sit) {
@@ -90,7 +90,7 @@ function fig(b, pose) {
   }
   return g.map(r => r.join(''));
 }
-const CODE = { h: 1, s: 2, c: 3, d: 4, p: 5, k: 6, b: 7, w: 8, a: 9, m: 10, t: 11, x: 12, y: 13, z: 14, u: 15 };
+const CODE = { h: 1, s: 2, c: 3, d: 4, p: 5, k: 6, b: 7, w: 8, a: 9, m: 10, t: 11, x: 12, y: 13, z: 14, u: 15, v: 16 };
 // 姿は使うときに作って覚えておく
 const SPR = [], pose1 = (b, i) => { const g = fig(b, i), pix = [], m = []; g.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] !== '.') { pix.push(x - 6, y - GH, CODE[r[x]]); m.push(5 - x, y - GH, CODE[r[x]]); } }); return [Int8Array.from(pix), Int8Array.from(m)]; };
 const reg = new Map(), addBody = b => { const k = [b.h, b.t, b.l, b.it, b.pt, b.sz, b.gl, b.bd].join(); if (reg.has(k)) return reg.get(k); const o = [], id = SPR.length; for (let i = 0; i < 12; i++) Object.defineProperty(o, i, { configurable: true, enumerable: true, get() { const v = pose1(b, i); Object.defineProperty(o, i, { value: v, enumerable: true }); return v; } }); o.length = 12; SPR.push(o); if (id >= BODY.length) BODY.push(b); reg.set(k, id); return id; };
@@ -99,7 +99,7 @@ const HAIR = ['#1c1610', '#2a1c14', '#120f12', '#4a3020', '#3a3838', '#6a4a28'].
 const TOPS = ['#2f7d46', '#c23a3a', '#2f55b4', '#e2c22e', '#e9e4da', '#d87aa0', '#3f9aa8', '#d9803a', '#7a58a8', '#8a9a3a', '#5a6a88', '#b04a6a'].map(C), PANT = ['#2c3450', '#3a3a3a', '#5a4632', '#26405a', '#6a6258'].map(C), BAGC = ['#5a3a22', '#7a2a2a', '#30343c', '#a07a3a'].map(C);
 const BLK = C('#0c0a0e');
 const SUIT = ['#2a3358', '#3a3c44', '#23262e', '#4a4038', '#34465e', '#50545e'].map(C), COAT = ['#7a5a3a', '#3a3e4a', '#8a3a3a', '#4a5a42', '#b09060', '#5a4a6a'].map(C), SCARF = ['#e04a4a', '#f0e0c0', '#4a8ac0', '#e8b040', '#6aa05a', '#d880a8'].map(C), TIE = ['#c03a3a', '#3a6ab0', '#c8a030', '#5a8a5a'].map(C);
-function palOf(p, sea) { const q = palOf0(p, sea); q[15] = q[2]; /* 15 は顔の下半分。マスクの色が入る */ return q; }
+function palOf(p, sea) { const q = palOf0(p, sea); q[15] = q[2]; q[16] = q[10]; /* 15 は顔の下半分、16 はあごの下。マスクの色が入る */ return q; }
 function palOf0(p, sea) { if (p.fit) return WEAR.pal(p, sea); const l = p.look || 0, sk = SKIN[(l >> 5) % 4], bd = BODY[p.body != null ? p.body : bodyOf(p)], su = (p.kind === 'worker' || p.suit) && bd.t !== 'slim' && bd.t !== 'kid'; let t = su ? SUIT[l % 6] : TOPS[l % 12], q = PANT[(l >> 4) % 5], b = BAGC[(l >> 7) % 4]; if (p.kind === 'cleaner') { t = C('#7ac0d8'); q = C('#e8eef0'); b = C('#f0f4f4'); } else if (p.kind === 'guard') { t = C('#26407c'); q = C('#1c2a50'); b = C('#1a2a58'); } if (p.box) b = C('#c89a5a'); if (su) q = mix(t, BLK, .15); let a = mix(t, BLK, .3), m = sk; if (sea === 1) { a = sk; if (su) t = C('#eef2f6'); } if (sea === 3 && p.kind !== 'cleaner' && p.kind !== 'guard') { t = COAT[(l >> 2) % 6]; a = mix(t, BLK, .3); m = SCARF[(l >> 4) % 6]; } return [0, HAIR[(l >> 3) % 6], sk, t, mix(t, BLK, sea === 1 && su ? .12 : .3), q, C('#1a1412'), b, C('#f4f2ea'), a, m, su ? TIE[(l >> 3) % 4] : C('#f4f2ea')]; }
 // ---------- 着るもの ----------
 // 髪・肌・めがね・背の高さ・差し色は、着替えても変わらない。仕事着、部屋着、休みの服をひとり分ずつ持つ
