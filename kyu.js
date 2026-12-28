@@ -53,5 +53,7 @@ const haiQ = (G, v) => v < 4 || root.GAKKO.nend(G) >= 2026;
 function hiru(p, pl, k, G, a, teach) { if (haiQ(G, k.v)) pl.push([T.hai, k, 'haizen'], [T.ita, k, a], [T.kata, k, 'kataduke']); else pl.push([12, k, a]); return T.yasu; }
 // ---------- 言葉 ----------
 function say(p, G, t) { const u = p.in; if (!u || p.st !== 1 || u.t !== 'klass' || !IS.test(p.act)) return ''; const a = p.act, f = { food: t('food.' + root.FOOD.lunch(G)) }; if (p.pos >= 100) return t('kyu.t_' + a); const i = Math.min(11, p.pos), q = ima(u, p, i, 0, 0), c = u.v < 4 ? '' : 'C'; if (a === 'haizen') return t('kyu.' + (toban(G, u.v, i) ? 'toban' : q.bon === 1 ? 'uke' : q.bon === 2 ? 'mada' : q.go ? 'narabu' : 'matsu') + c, f); if (a === 'souji') return t('kyu.sou' + q.sou); if (a === 'kaeri') return t(q.tatsu ? 'kyu.sayo' : 'kyu.kaeri'); return t('kyu.' + a); }
-root.KYU = { T, IS, on, room, hiru, say, toban, chuSou, haiQ, ima };
+// 長い休み。小学校、中学校、高校、幼稚園。夏休みは7月21日から8月26日まで(横浜市立学校の管理運営に関する規則)。2009年までの8月31日までと、冬休みと春休みの日は作りもの
+const nagai = G => { if (!G.wdOf || !root.KOYOMI) return false; const y = G.year || 2026; if (G._naD === G.day && G._naY === y) return G._na; const { m, d } = root.KOYOMI.at(y, G.day - G.wdOf(y)); G._naD = G.day; G._naY = y; return G._na = m === 7 && d > 20 || m === 8 && d < (y < 2010 ? 32 : 27) || m === 12 && d > 24 || m === 1 && d < 8 || m === 3 && d > 25 || m === 4 && d < 6; };
+root.KYU = { nagai, T, IS, on, room, hiru, say, toban, chuSou, haiQ, ima };
 })(typeof window !== 'undefined' ? window : globalThis);
