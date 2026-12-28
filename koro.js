@@ -1,0 +1,52 @@
+// 2020年からの数年の暮らし。休校、分散登校、マスク、前を向いて食べる給食、店の早じまい。病気の場面は描かない
+/* 学校の日どりは横浜市立学校(市の資料): 2020年3月3日から休校、4月6日と7日に入学式と始業式、5月末まで休校、6月1日から分散登校、15日から通常の学級(小学校は6月は昼まで)、7月から小学校の給食と部活動、夏休みは8月3日〜16日。2021年は8月27日〜31日が休校、9月1日〜10月1日は1日おきの登校。
+   マスクは、2022年10月の外出時に小中学生の92%がいつも・ほとんど(ニッセイ基礎研究所)、2023年3月13日から個人の判断、2023年4月から学校では求めない(文部科学省)、2023年6月ごろは「いつも」約4割と「だいたい」2割台後半(LINEリサーチ)、2025年は必ず34.0%と着用することが多い26.9%(プラネット)。1人1台の端末は2020年度のうちに97.6%の自治体で納品(文部科学省)。
+   大学は2020年5月20日に90.0%が遠隔だけ、7月1日は60.1%が併用、後期は80.1%が併用(文部科学省)。2021年の初もうでは、川崎大師で例年の半分以下(神奈川新聞)。
+   街の人がどの日に何割つけているか、色、店の休みと早じまいの日、仕切りの数、縁日を休む年は、だいたいの流れに合わせた作りもの */
+(function (root) {
+'use strict';
+const C = root.ART.C, D8 = (y, m, d) => y * 10000 + m * 100 + d; let h1 = null;
+const td = G => { if (!G || !G.wdOf || !root.KOYOMI) return 0; const y = G.year || 2026; if (G._krD === G.day && G._krY === y) return G._kr; const q = root.KOYOMI.at(y, G.day - G.wdOf(y)); G._krD = G.day; G._krY = y; return G._kr = D8(q.y, q.m, q.d); }, in_ = (t, a, b) => t >= a && t <= b;
+// ---------- 学校 ----------
+const kyuko = G => { const t = td(G); return in_(t, 20200303, 20200325) || in_(t, 20200408, 20200531) || in_(t, 20210827, 20210831); };
+const natsu = (G, y, m, d) => y === 2020 && (m === 7 || m === 8) ? m === 8 && d > 2 && d < 17 : null; // 短い夏休み
+const sho = G => in_(td(G), 20200301, 20220430); // 式は、その学年と家の人一人だけで
+const noBu = G => { const t = td(G); return in_(t, 20200301, 20200630) || in_(t, 20210827, 20211001); };
+const ban = (G, p) => (((p.kl ? p.ks : p.yk ? p.yk.i : p.id) || 0) + G.day & 1) === 0;
+const wake = G => { const t = td(G); return in_(t, 20200601, 20200612) || in_(t, 20210901, 20211001); };
+// 学年 g の子の、きょうの学校。off 登校しない half 昼まで
+function rei(G, g, p) { const t = td(G); if (t < 20200301 || t > 20220430) return ''; const y = t / 10000 | 0, n = G.day - G.wdOf(y), E = root.KOYOMI.evs(y), k = g < 13 ? '' : g < 16 ? 'c' : 'k'; if (n === E[k + 'sotsu']) return 'off'; if (n === E[k + 'nyu'] || t === 20200406 || t === 20200407) return 'half'; if (!p) return ''; if (in_(t, 20200601, 20200612)) return ban(G, p) ? 'half' : 'off'; if (in_(t, 20200615, 20200630)) return g < 13 ? 'half' : ''; if (in_(t, 20210901, 20211001)) return ban(G, p) ? '' : 'off'; return ''; }
+const ima = G => { const t = td(G); return t >= 20200301 && t <= 20220430; }, mae = G => in_(td(G), 20200601, 20230331), moku = G => in_(td(G), 20200601, 20221128);
+// ---------- 行事と店 ----------
+function evs(y, e) { if (y >= 2020 && y <= 2022) { delete e.natsu; delete e.keiro; } if (y === 2020 || y === 2021) { delete e.hallo; delete e.dousou; } if (y === 2020) { delete e.dsotsu; delete e.dnyu; } if (y === 2021) delete e.nyusha; if (y === 2020 && e.enyu != null) e.enyu = root.KOYOMI.no(2020, 6, 2); return e; }
+const hanaNo = G => { const t = td(G); return in_(t, 20200301, 20220430); };
+const YORU = /^(izak|bar|kara|game|cine|gym)$/, kinkyu = G => in_(td(G), 20200408, 20200525), shime = (G, u) => kinkyu(G) && YORU.test(u.t);
+const haya = G => { const t = td(G); return in_(t, 20200408, 20200618) || in_(t, 20210108, 20210321) || in_(t, 20210428, 20210930); };
+// ---------- マスク ---------- [日, 割合]。あいだは少しずつ
+const M = [[20200115, .06], [20200301, .45], [20200407, .75], [20200515, .95], [20230312, .95], [20230401, .84], [20230508, .74], [20230625, .62], [20230801, .5], [20231001, .42]];
+const day8 = t => Date.UTC(t / 10000 | 0, (t / 100 | 0) % 100 - 1, t % 100) / 864e5;
+function rate(G) { const t = td(G); if (G._krM && G._krMt === t) return G._krM[0]; let v = 0; const m = (t / 100 | 0) % 100; if (t < 20200115) v = t > 20030000 && (m < 5 || m === 12) ? .06 : 0; else if (t > 20231001) v = m > 10 || m < 5 ? .42 : .26; else for (let i = 0; i < M.length - 1; i++) if (t >= M[i][0] && t <= M[i + 1][0]) { const a = day8(M[i][0]), b = day8(M[i + 1][0]); v = M[i][1] + (M[i + 1][1] - M[i][1]) * (day8(t) - a) / (b - a); } G._krMt = t; G._krM = [v]; return v; }
+const TABE = /^(eat|lunch|dinner|bf|bento|kyushoku|kyuben|makanai|snack|supper|sleep|sleep2|bath|sento|h_dou|h_hai|ho_hiro|ho_en|ho_asa|hana|bbq|taiso|club|run|play|b_aka|b_ubu|kyukei|tabe|c_tabe|smoke|nomi)$/, KUU = /^(food|rest|izak|ramen|cafe|bar|kara)$/, IRO = ['#ffffff', '#ffffff', '#f4f8fa', '#ffffff', '#dfe9f0', '#ffffff', '#c8d8e6', '#f2dcdc', '#3a3c44', '#d8d4cc'].map(c => C(c));
+function mask(G, p) { const v = rate(G); if (!v || p.age != null && p.age < 4 || p.tod) return 0; const u = p.st === 1 ? p.in : null, a = p.act || ''; if (u) { if (u.t === 'home' || u.t === 'hogu' || u.t === 'sento' || u.t === 'gym' && v < .9) return 0; if (TABE.test(a) || root.BUKATSU && root.BUKATSU.IS.test(a)) return 0; if (KUU.test(u.t) && p.shop !== u && a !== 'staff') return 0; }
+  const q = (p.id * 7919 % 997) / 997 * .86 + (p.age > 64 ? 0 : p.fe ? .05 : .14); if (q > v) return 0; return IRO[p.id * 13 % (v > .7 ? 10 : 8)]; }
+// ---------- 集まる人が減る ---------- 外の行事も、来る家が少ない。室内の集まりはなし。河原のバーベキューは2021年の秋まで休み
+const heru = t => t < 20200301 ? 0 : t < 20200701 ? .9 : t < 20220101 ? .65 : t < 20220501 ? .5 : t < 20230101 ? .25 : 0, SOTO = /^(mairi|shichi|tsuki|kane|dondo|mame|hana|tako|s_tan|s_hana|s_ouen|v_date|v_kau|v_oka|v_tsuki|h_iwa|d_bbq|h_mama)$/;
+function hera(G, t) { const r = heru(t); if (!r) return; for (const p of G.people) { if (p.gone || p.fs || !p.plan) continue; const h = p.home; for (const e of p.plan) { if (!SOTO.test(e[2])) continue; const ids = e[4] && e[4].ids, k = ids && ids.length ? Math.min(...ids) : h && typeof h === 'object' ? 5000 + h.id : p.id, q = /^(d_bbq|h_mama)$/.test(e[2]) ? t < 20211001 ? .97 : r : r; if (h1(k, G.day + 77) < q) { e[1] = h; e[2] = h && typeof h === 'object' ? 'tea' : ''; e[4] = undefined; p.hare = p.hare && e[2] !== 'h_iwa' ? p.hare : 0; } } }
+  /* 2021年の成人式は、式をせず外で写真だけ */ if (G.ek === 'seijin' && t < 20211231 && t > 20210101) for (const p of G.people) if (p.plan && p.plan.some(e => e[2] === 'shiki')) p.plan = p.plan.filter(e => e[2] !== 'shiki'); }
+/* 大学生は、家で画面ごしの授業 */ function dai(G, t) { if (t < 20200401 || t > 20220331 || G.weekend()) return; const r = t < 20201001 ? .97 : t < 20210401 ? .7 : .45; for (const p of G.people) { if (p.gone || p.fz || p.cer || !p.plan) continue; const s = p.yk ? /^[uts]$/.test(root.GAKKO.stage(G, p)) : p.era === 'stud'; if (!s || h1(p.id, G.day + 91) > r) continue; const h = p.home, ob = typeof h === 'object'; let n = 0; for (const e of p.plan) if (/^[ZN]$/.test(e[1]) && e[1] !== h && e[0] > 6 && e[0] < 17) { e[1] = h; e[2] = ob ? 'study' : ''; e[4] = undefined; n++; } if (n) p.krk = 3; } }
+// ---------- 予定 ---------- ほかの予定がそろってから
+function after(G) { const t = td(G); for (const p of G.people) p.krk = 0; if (t < 20200301 || t > 20221231) return; hera(G, t); dai(G, t); const K = kyuko(G), nb = noBu(G), hy = haya(G); if (!K && !nb && !hy && !wake(G)) return;
+  for (const p of G.people) { if (p.gone || !p.plan || !p.plan.length || p.fz || p.cer) continue; const h = p.home, ob = h && typeof h === 'object', g = p.age > 5 && p.age < 20 ? root.GAKKO.A7(G, p) : 0, ko = g > 6 && g < 19 && (p.kl || p.kid || p.yk || p.tpl && p.tpl.sch);
+    if (nb && ko) for (const e of p.plan) if (e[2] === 'club') { e[1] = h; e[2] = ob ? 'tea' : ''; e[4] = undefined; }
+    if (K && ko && !p.plan.some(e => /^(shiki|kinen|mae)$/.test(e[2]))) { p.krk = 1; const P = p.plan.sort((a, b) => a[0] - b[0]), out = e => e[1] !== h && e[0] > 6 && e[0] < 19; for (const e of P) if (out(e) && (typeof e[1] === 'string' || h1(p.id, G.day + 5) < .6)) { e[1] = h; e[2] = ob ? 'read' : ''; e[4] = undefined; } if (ob && !G.weekend()) { p.plan = P.filter(e => e[0] < 9 || e[0] >= 11.6).concat([[9.05 + h1(p.id, 3) * .3, h, 'study'], [11.3, h, 'draw']]).sort((a, b) => a[0] - b[0]); } }
+    else if (wake(G) && ko && rei(G, g, p) === 'off') { p.krk = 2; if (ob) p.plan = p.plan.filter(e => e[0] < 8.7 || e[0] >= 11.8).concat([[8.8, h, 'study'], [11.1, h, 'read']]).sort((a, b) => a[0] - b[0]); }
+    if (hy) { const P = p.plan.sort((a, b) => a[0] - b[0]); for (let i = P.length - 1; i > 0; i--) { const e = P[i], u = e[1]; if (typeof u !== 'object' || !KUU.test(u.t) || p.shop === u) continue; const z = P[i + 1]; if (e[0] > 19.4) { e[1] = h; e[2] = ob ? 'tv' : ''; e[4] = undefined; } else if (z && z[0] > 20.1 && e[0] > 15) z[0] = Math.min(z[0], 19.95 + h1(p.id, 8) * .1); } P.sort((a, b) => a[0] - b[0]); } } }
+// ---------- 言葉 ----------
+function say(p, G, t) { const d = td(G); if (d < 20200301 || d > 20230331 || p.st !== 1 || !p.in) return ''; const u = p.in; if (p.krk && u.t === 'home' && p.act === 'study') return t('koro.' + (p.krk === 1 ? 'ie' : p.krk === 2 ? 'yasumi' : 'dai')); if (u.t !== 'klass') return ''; if (p.act === 'class' && wake(G)) return t('koro.wake'); if ((p.act === 'kyushoku' || p.act === 'bento' || p.act === 'kyuben') && p.pos < 100 && moku(G)) return t('koro.moku'); return ''; }
+// ---------- 絵 ---------- 教室のタブレット、店の透明な仕切り
+const TAB = 20210401, SIKI = /^(conv|food|mise|mado|hofr|cafe|rest|shop|ramen|c_eki)$/;
+function fx(h) { const { u, l, G, box, tint, Y, tk } = h, t = td(G); if (t < 20200601) return; if (u.t === 'klass' && t >= TAB) { if (((G.min / 50 | 0) + u.v + G.day) % 3 === 0) return; for (const [p, s] of l) if (p.act === 'class' && p.pos < 12) { const x = u.x + Math.round(s[0]) - 6, y = Y - 14 + (p.pos > 5 ? 4 : 0); box(x, y, 1, 4, C('#3a424e')); box(x + 1, y - 1, 1, 2, (tk + p.id * 9) % 60 < 6 ? C('#ffffff') : C('#a8dcff')); } return; }
+  if (t > 20230507 || !SIKI.test(u.t)) return; let n = 0; for (const [p] of l) if (p.pos >= 100 && n++ < 2) { const s = root.ROOMS.spot(u, p, 0), x = u.x + Math.round(s[0]) + (s[3] ? -6 : 6); if (x < u.x + 3 || x > u.x + u.w - 3) continue; tint(x, Y - 6, 1, 11, C('#e8f8ff'), .75); tint(x + (s[3] ? 1 : -1), Y - 6, 1, 11, C('#e8f8ff'), .22); } }
+/* 休校の札。校門の横に */ function outside(h) { const { G, L, box, dk, vis, glyph } = h; if (!kyuko(G) || L > 2 || root.GAKKO.IS.test(G.ek || '') && G.min < 780) return; for (const [u, d] of [[G.C.yard, -34], [G.CU && G.CU.yard, -62], [G.KK && G.KK.yard, -62]]) { if (!u || u.gone) continue; const x = u.x + d; if (!vis(x - 4, 90, 30, 90)) continue; box(x - 2, 74, 24, 72, dk('#8a929a')); box(x - 1, 73, 22, 68, dk('#fbfbf6')); if (L === 1) glyph((X, y, w, hh, c) => box(X, 70 - y, w, hh, c), '臨時休校', x + 2, 1, dk('#20202c'), true); else box(x + 6, 68, 8, 58, dk('#3a3a44')); } }
+root.KORO = { td, kyuko, natsu, sho, noBu, rei, ima, mae, moku, wake, evs, hanaNo, shime, haya, rate, mask, after, say, fx, outside, init: h => { h1 = h; } };
+})(typeof window !== 'undefined' ? window : globalThis);
