@@ -53,5 +53,5 @@ function outside(h) { const { G, L, box, tint, dk, vis, nf, tk } = h, y = yr(G);
     if (y > 2011 && L < 3) { const near = runs(G).some(q => Math.abs(q.x - x) < 1300 && (x - q.x) * q.d > 0); box(x - 1, 46, 10, 4, C('#14161c')); if (near ? tk >> 3 & 1 : 1) box(x + 1, 45, near ? 6 : 3, 1, C(near ? '#ff9a30' : '#5a4020')); } } }
 // ---------- 言葉 ----------
 function say(p, G, t, to) { const l = p.legs[0]; if (!l || l.k !== 'U') return ''; if (p.st === 13) return t(l.inn ? 'bus.soto' : 'bus.matsu', { a: t('bus.tei.' + l.s) }); if (p.st === 14) return t(l.out ? 'bus.kaeru' : 'bus.noru', { a: l.out ? '' : t('bus.tei.' + l.t), to }); return p.st === 2 ? t('bus.iku', { a: t('bus.tei.' + l.s) }) : ''; }
-root.BUS = { michi, machi, step, after, kuru, runs, stops, draw, body, outside, say, LEN, init: h => { h1 = h; } };
+root.BUS = { soto, michi, machi, step, after, kuru, runs, stops, draw, body, outside, say, LEN, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);
