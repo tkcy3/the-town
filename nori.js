@@ -17,6 +17,7 @@ function densha(G, t) { const k = t.seed + '/' + G.day + '/' + G.year; if (!t._n
 const CH = new Map();
 function chika(G, q) { const k = q.id + '/' + G.day + '/' + G.year; let l = CH.get(k); if (!l) { if (CH.size > 12) CH.clear(); l = make(G, Math.round(Math.abs(+q.id || 0) * 10) % 9973 + 11, G.min, kazu(G, G.min) * .8); CH.set(k, l); } return l; }
 /* 街の人がいる所は、あけておく */ const aki = (t, p) => !t.pax.some(o => Math.abs(o.sx - p.sx) < 6);
-/* 電車の窓を押したとき */ function osu(G, x, y) { const D = root.ROSEN.dy(G); for (const t of G.trains) { if (!t.on || x < t.x || x > t.x + G.TL || y < 48 - D || y > 84 - D) continue; if (densha(G, t).some(p => aki(t, p) && Math.abs(t.x + p.sx - x) < 9)) return G.min < 285 || G.min > 1020 ? 'yoru' : G.min < 570 && !root.KOYOMI.off(G.year, G.day - G.wdOf(G.year)) ? 'asa' : 'hiru'; } return ''; }
-root.NORI = { kazu, densha, chika, aki, osu };
+/* 家やビルのうしろを走っていて、見えない所か */ const ura = (G, x, y) => G.blds.some(b => !b.gone && !b.hid && x >= b.x && x < b.x + b.wpx && y < b.top * 36);
+/* 電車の窓を押したとき */ function osu(G, x, y) { const D = root.ROSEN.dy(G); if (ura(G, x, y)) return ''; for (const t of G.trains) { if (!t.on || x < t.x || x > t.x + G.TL || y < 48 - D || y > 84 - D) continue; if (densha(G, t).some(p => aki(t, p) && Math.abs(t.x + p.sx - x) < 9)) return G.min < 285 || G.min > 1020 ? 'yoru' : G.min < 570 && !root.KOYOMI.off(G.year, G.day - G.wdOf(G.year)) ? 'asa' : 'hiru'; } return ''; }
+root.NORI = { kazu, densha, chika, aki, osu, ura };
 })(typeof window !== 'undefined' ? window : globalThis);
