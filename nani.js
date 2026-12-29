@@ -410,7 +410,7 @@ function at(G, x, y, r0) { let b = null, d = 1e9; for (const e of list(G, x - 90
 
 // ---------- 画面 ---------- 押した物の光と、上に出る説明の札。街には、ふだん何も出さない。追いかけている人や時間には、さわらない
 function make(X) { const T = root.TEXT; if (!T || !UIS[T.lang]) return null; const { G, V, view, busy } = X; RD = () => V; const doc = root.document, el = (t, id) => { const e = doc.createElement(t); if (id) e.id = id; return e; };
-  const box = el('div', 'nani'), li = el('i'), card = el('div', 'nani-c'), h = el('b'), p = el('p'); box.append(li); card.append(h, p); card.setAttribute('role', 'status'); card.hidden = true; doc.body.append(box, card); T.TABLE[T.lang].how.splice(3, 0, UIS[T.lang].how.map(sq));
+  const box = el('div', 'nani'), li = el('i'), card = el('div', 'nani-c'), h = el('b'), p = el('p'); box.append(li); card.append(h, p); card.setAttribute('role', 'status'); card.hidden = true; doc.body.append(box, card); T.TABLE[T.lang].how.splice(1, 0, UIS[T.lang].how.map(sq));
   let tm = 0, raf = 0, pt = null; const now = () => root.performance.now(), close = () => { card.hidden = true; clearTimeout(tm); };
   const open = (id, sy) => { const q = text(id, yr(G)); if (!q) return false; h.textContent = q[0]; p.textContent = q[1]; card.hidden = false; /* 押した物が札にかくれるときは、物の下に出す */ const r = card.getBoundingClientRect(); card.style.top = ''; if (sy != null && sy < r.bottom + 22) card.style.top = Math.round(sy + 26) + 'px'; clearTimeout(tm); tm = setTimeout(close, 6000 + q[1].length * 70); return true; };
   /* 押した物だけを、一度ふわっと光らせる。e は [番号, 左, 上, 幅, 高さ]。光っているあいだだけ、街といっしょに動かす。走る車は、車についていく。終わったら何も残さない */
