@@ -65,6 +65,22 @@ const NOTES = {
   famiresu: ['Famiresu', 'A “family restaurant.” The menu has a bit of everything, so grandparents and small children can share a table.'],
   konbini: ['Konbini', 'A convenience store. Rice balls, hot snacks, socks, stamps, an umbrella when it rains: whatever you forgot, it’s here.'],
   kiosk: ['Station kiosk', 'Newspapers, gum and tea in a space the size of a closet. The clerk knows hundreds of prices, and often has a regular’s change ready.'],
+  // 年ごとに流行った甘いもの
+  am1: ['Taiyaki', 'A fish-shaped cake full of sweet bean paste. A song about one, from a children’s TV show, became a giant hit, and the cake became a star too.'],
+  am2: ['Crepe', 'A thin pancake rolled around whipped cream and fruit, to eat while you walk. That was “naui,” the slang of the day for right up to the minute.'],
+  am3: ['Nata de coco', 'Chewy white cubes made from coconut water. Hardly anyone here had bitten into anything like it, so everybody had to try it once.'],
+  am4: ['Waffle', 'Baked in a checkered iron with bits of sugar in the dough. Crisp outside, chewy inside, and the smell of butter stops people in their tracks.'],
+  am5: ['Egg tart', 'Warm egg custard baked in flaky pastry. The dark spots on top are the best part. A year later, the line was already much shorter.'],
+  am6: ['Melon-pan', 'A round, sweet bun under a crisp cookie crust, best straight from the oven. Often the name is all the melon there is.'],
+  am7: ['White taiyaki', 'Taiyaki with a white, chewy skin. The star of 1976 came back in a new color, and the line came back with it.'],
+  am8: ['Popcorn', 'Caramel, cheese and many more flavors to choose from. A snack for the movies became something to stand in line for.'],
+  am9: ['Kakigori', 'Ice shaved as fine as snow, under thick fruit syrup. It used to be a summer treat, but more and more shops serve it all year.'],
+  am10: ['Bubble tea', { 2018: 'Sweet milk tea with chewy black pearls, sipped through a fat straw. People even made it a verb: “tapiru,” to go out for tapioca.', 2020: 'The long line of last year is gone. With fewer people going out, one tapioca shop after another closed.' }],
+  am11: ['Nama donut', '“Nama” means raw, but these are properly fried. The word just tells you how light and soft they are, almost melting in the mouth.'],
+  am12: ['Açaí bowl', 'Small purple berries, crushed and chilled, under a pile of fruit. You eat it with a spoon, and some people call it breakfast.'],
+  am13: ['Choco mochi', 'Soft mochi around green nut cream and thin, crackly strands of pastry. Chewy and crunchy arrive together.'],
+  keki: ['Cake shop', { 1991: 'Italian food was the fashion, nicknamed “itameshi.” Tiramisu, with its coffee and cheese, became the cake everybody asked for.', 2000: 'People began to say “patissier” for a pastry chef and “depachika” for the food halls under department stores. Sweets were everywhere.', 2007: 'Roll cakes, macarons, warm cheese tarts. Almost every year brings a new favorite.', 2021: 'Buns bursting with cream, and sandwiches cut to show off the fruit. A pretty cut side even got a name, “moe-dan.”' }],
+  kissa: ['Kissaten', { 1975: 'A coffee shop for long talks over cake, and a handy place to meet. “Ocha shiyo,” let’s have tea, means let’s go in here.', 2010: 'The years when people lined up for fluffy pancakes. More and more of them took a picture before the first bite.', 2019: 'Firm custard pudding and bright green cream soda. The old coffee shop menu looked new to young people, and came back.' }],
   // ---------- 駅 ----------
   dengonban: ['Dengonban', 'The station message board. Before mobile phones, you chalked “Gone ahead, see you there” and trusted your friend to look.'],
   kaisatsu: ['Kaisatsu', { 1975: 'The ticket gate. The station staff clip every ticket by hand, one passenger after another.', 1992: 'The ticket gate. A paper ticket goes in here and pops up at the far end, ready for you to take.', 2001: 'The ticket gate. Touch your card to the light and keep walking. Paper tickets still work too.' }],
@@ -209,6 +225,22 @@ const JA = {
   famiresu: ['ファミレス', '小さい子からお年寄りまで、好きなものを選べる店。1992年ごろから「ドリンクバー」ができて、おしゃべりが長くなった。'],
   konbini: ['コンビニ', '「便利」という意味の英語から。おにぎり、コピー、宅配便、電気代の支払い。できることが、どんどんふえていった。'],
   kiosk: ['駅の売店', 'せまい店に、何百種類もの品もの。店の人はねだんを覚えていて、おつりを用意して待っていることもあった。'],
+  // 年ごとに流行った甘いもの
+  am1: ['たい焼き', '甘いあんこのつまった、魚の形の焼き菓子。子ども番組から生まれたたい焼きの歌が大ヒットして、街でも人気者になった。'],
+  am2: ['クレープ', 'うすい生地で、生クリームや果物をくるりと巻く。歩きながら食べるのが「ナウい」。今ふうだ、という意味の、このころの言葉。'],
+  am3: ['ナタデココ', 'ココナッツの汁をかためた、白くて四角いデザート。コリコリした歯ごたえがめずらしくて、みんな一度は食べてみた。'],
+  am4: ['ワッフル', 'つぶつぶの砂糖を生地にまぜて、あみ目の型で焼く。外はカリッ、中はもちっ。バターのにおいに、足が止まる。'],
+  am5: ['エッグタルト', 'さくさくの皮に、たまごのクリームを流して焼いたお菓子。表のこげ目が、おいしいしるし。次の年には、もう列が短くなった。'],
+  am6: ['メロンパン', 'ビスケットの生地をかぶせて焼いた、丸くて甘いパン。焼きたては、外がサクサク。メロンが入っていないことも多い。'],
+  am7: ['白いたい焼き', '皮が白くて、もちもちのたい焼き。1976年に人気者だったたい焼きが、色を変えてもどってきて、また行列を作った。'],
+  am8: ['ポップコーン', 'キャラメルやチーズなど、たくさんの味から選ぶ。映画館のおやつが、列にならんで買うものになった。'],
+  am9: ['かき氷', 'うすく、ふわふわにけずった氷に、果物の濃いシロップ。夏だけでなく、一年じゅう出す店もふえた。'],
+  am10: ['タピオカ', { 2018: '甘いミルクティーに、もちもちの黒い玉。太いストローで飲む。飲みに行くことを「タピる」と言った。', 2020: '去年まで長かった列が、うそのように短い。外に出る人がへって、タピオカの店は次々に閉まっていった。' }],
+  am11: ['生ドーナツ', '「生」といっても、ちゃんと揚げてある。口の中でとけるように軽い、やわらかいドーナツ。'],
+  am12: ['アサイーボウル', 'むらさき色の小さな実をつぶして冷たくし、果物をたっぷりのせたもの。スプーンで食べる。朝ごはんにする人もいる。'],
+  am13: ['チョコもち', 'やわらかいもちの中に、緑のナッツのクリームと、細くてぱりぱりの生地。もちもちとザクザクが、いっしょに来る。'],
+  keki: ['ケーキ屋さん', { 1991: 'イタリア料理を「イタめし」と呼んで楽しんだころ。コーヒーとチーズのケーキ、ティラミスが、いちばん人気になった。', 2000: 'お菓子を作る人を「パティシエ」、デパートの地下の食べもの売り場を「デパ地下」と呼ぶように。甘いものが大人気。', 2007: 'ロールケーキ、マカロン、焼きたてのチーズタルト。毎年のように、新しい人気者があらわれる。', 2021: 'クリームをはさんだマリトッツォや、果物の切り口を見せるサンド。きれいな切り口は「萌え断」と呼ばれた。' }],
+  kissa: ['喫茶店', { 1975: 'コーヒーとケーキで、長いおしゃべり。待ち合わせにも使う。「お茶しよう」は、ここへ行こう、という意味。', 2010: 'ふわふわのパンケーキに、列ができたころ。食べる前に、まず写真をとる人がふえてきた。', 2019: '固めのプリンやクリームソーダ。昔の喫茶店の味が、若い人には新しく見えて、また人気になった。' }],
   // ---------- 駅 ----------
   dengonban: ['伝言板', 'スマホのないころ、待ち合わせで会えないと「先に行く」とチョークで書いた。読んでもらえるかは、運しだい。'],
   kaisatsu: ['改札', { 1975: '駅員さんが、切符を一枚ずつ、はさみで切る。切りあとの形は駅ごとに決まっていて、ずるを防ぐのに役立った。', 1992: '切符を入れると、先のほうから出てくる。駅員さんがはさみでしていた仕事を、機械がするようになった。', 2001: 'カードをさわるだけで通れる。それまでは、毎回、切符や定期券を機械に通していた。' }],
@@ -290,7 +322,7 @@ const JA = {
   buffet: [{ 1975: 'ホテルの食事', 1995: 'バイキング' }, { 1975: '一人分ずつ、お盆にのせて運ばれてくる。自分で取りに行く形のホテルがふえるのは、1990年代から。', 1995: '好きな物を、好きなだけ取って食べる。「バイキング」とよぶのは日本だけ。はじめの台で、お皿をいっぱいにしないのがコツ。', 2020: '2020年からは、大皿のかわりに、一人分ずつ小さく分けて、ふたをして出すホテルがふえた。', 2023: '大皿がもどってきた。目の前で卵を焼いてくれる所もあって、朝から列ができる。' }],
 };
 // 場所の札に出す説明。部屋の種類と番号、なければ種類だけ
-const PLACE = { mise3: 'dagashi', mise4: 'tokoya', mise8: 'record', mise9: 'video', mise7: 'tofu', mise15: 'gyoza', mise16: 'chuka', mise18: 'wagashi', mise21: 'gyudon', shop17: 'sozai', shop18: 'ocha', food1: 'udon', food2: 'yakitori', food3: 'curry', food5: 'chuka', food6: 'tonkatsu', food8: 'teishoku', ramen0: 'ramen', ramen1: 'sushi', izak4: 'oden', izak5: 'yakiniku', izak: 'izakaya', bar2: 'snack', kara: 'karaoke', cafe0: 'kissaten', cafe3: 'manga', rest2: 'famiresu', conv: 'konbini', koban: 'koban', dote: 'dote', sento: 'sento', jinja: 'jinja', otera: 'otera', ekai: 'kaisatsu', ebai: 'kiosk', chapel: 'chapel', game: 'gesen', hodi: 'buffet' };
+const PLACE = { amai1: 'am1', amai2: 'am2', amai3: 'am3', amai4: 'am4', amai5: 'am5', amai6: 'am6', amai7: 'am7', amai8: 'am8', amai9: 'am9', amai10: 'am10', amai11: 'am11', amai12: 'am12', amai13: 'am13', shop4: 'keki', cafe0: 'kissa', cafe1: 'kissa', mise3: 'dagashi', mise4: 'tokoya', mise8: 'record', mise9: 'video', mise7: 'tofu', mise15: 'gyoza', mise16: 'chuka', mise18: 'wagashi', mise21: 'gyudon', shop17: 'sozai', shop18: 'ocha', food1: 'udon', food2: 'yakitori', food3: 'curry', food5: 'chuka', food6: 'tonkatsu', food8: 'teishoku', ramen0: 'ramen', ramen1: 'sushi', izak4: 'oden', izak5: 'yakiniku', izak: 'izakaya', bar2: 'snack', kara: 'karaoke', cafe0: 'kissaten', cafe3: 'manga', rest2: 'famiresu', conv: 'konbini', koban: 'koban', dote: 'dote', sento: 'sento', jinja: 'jinja', otera: 'otera', ekai: 'kaisatsu', ebai: 'kiosk', chapel: 'chapel', game: 'gesen', hodi: 'buffet' };
 // 見つけた場面と、行事の札に出す説明
 const SCENE = { fam: 'kotatsu', bon: 'yagura', fes: 'matsuri', hatsu: 'hatsumode', kane: 'bonsho', tako: 'tako', dondo: 'dondo', mame: 'setsubun', shichi: 'shichigosan', moon: 'tsukimi', hanami: 'hanami', hanami2: 'hanami', kagami: 'kagami', valen: 'valentine', nyusha: 'nyusha', seijin: 'seijin', shinzen: 'shinzen', chapel: 'chapel', nyu: 'randoseru', csotsu: 'botan', sotsu: 'gakunen', dagashi: 'dagashi', sento: 'sento', asa: 'taiso', radio: 'taiso', kyu: 'kyushoku', toban: 'kyushoku', souji: 'soji', obento: 'bento', desk: 'bento', nabe: 'nabe', osechi: 'osechi', oso: 'oosoji', osoK: 'oosoji', izak: 'izakaya', nomi: 'izakaya', shime: 'shime', ramen: 'ramen', niku: 'yakiniku', kara: 'karaoke', konbini: 'konbini' };
 const EV = { hatsu: 'hatsumode', seijin: 'seijin', dondo: 'dondo', setsu: 'setsubun', valen: 'valentine', white: 'whiteday', hina: 'hina', hanami: 'hanami', sotsu: 'gakunen', ksotsu: 'gakunen', nyu: 'randoseru', cnyu: 'gakunen', knyu: 'gakunen', csotsu: 'botan', nyusha: 'nyusha', kodo: 'koinobori', tana: 'tanabata', natsu: 'matsuri', obon: 'obon', keiro: 'keiro', tsukimi: 'tsukimi', undo: 'undokai', shichi: 'shichigosan', xmas: 'xmas', bonen: 'bonenkai', joya: 'bonsho', shinzen: 'shinzen', chapel: 'chapel' };
