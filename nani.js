@@ -296,7 +296,7 @@ function list(G, x0, x1, y0, y1, all) {
       { const Z = root.SUZU, i = Z.kuu(u, y), j = Z.natsu(G) ? Z.sen(u) : -1; if (i >= 0) A('eakon', S.zx[i] + Z.kx(u.h.z[i], y), 0, 12, 5, 2); if (j >= 0) A('senpuki', S.zx[j] + Z.fx(u.h), 9, 8, 14, 3); }
       if (y > 1986 && y < 2000 && (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) && u.folk.some(p => p.in === u && root.TEMO.bell(p, y))) A('pokeberu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 15, 12, 9, 5, 4);
       if (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) A('kotatsu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 3, 15, 22, 8, 2); ie = 0; continue; }
-    /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h); continue; }
+    /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h, /^(fax|wapro|seizudai|densan)$/.test(id) ? 3 : id === 'jimuden' ? 1 : 2); continue; }
     if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); add('gyunyu', u.x + 50, 21, 13, 16); } continue; }
     if (/^(jinja|otera|dote|ekai|ebai)$/.test(u.t)) continue; const id = place(u); if (id) add(id, u.x + u.w / 2 - 14, u.t === 'chapel' ? 60 : Y - 2, 28, 20); }
   // 商店街
