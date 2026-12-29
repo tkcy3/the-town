@@ -164,7 +164,7 @@ const NOTES = {
   demae: ['Demae', { 1975: 'A restaurant sends your meal on its own dishes, in a metal carrying box. Leave the empty bowls outside your door and someone comes back for them.', 2005: 'A restaurant’s own delivery. Springs on the back of the motorbike keep the soup from spilling. Far fewer places still do this.' }],
   pizahai: ['Pizza delivery', { 1975: 'Phone the shop and a hot pizza comes to your door. From around 1988, new delivery shops opened one after another.', 1991: 'Phone the shop and a hot pizza comes to your door. Look for the three-wheeled bike with a roof to keep the rain off.' }],
   pizaya: ['Pizza shop', 'There are no tables here. Orders are taken, baked and carried out to homes. You can also pick up your pizza at the window.'],
-  ryorihai: ['Square bag', { 1975: 'People who signed up on a phone app carry meals from many different restaurants. In Japan this began in 2016.', 2020: 'With people staying home, these bags suddenly multiplied in 2020. “Okihai,” leaving the meal at your door without meeting, spread then too.' }],
+  ryorihai: ['Meal delivery', { 1975: 'People who signed up on a phone app carry meals from many different restaurants. In Japan this began in 2016.', 2020: 'With people staying home, these riders suddenly multiplied in 2020. “Okihai,” leaving the meal at your door without meeting, spread then too.' }],
   kitchin: ['Kitchin kā', { 1975: 'A shop on wheels, cooking right inside the van. “Kitchen car” is a phrase made in Japan. It parks near offices at lunchtime.', 2012: 'A shop on wheels, cooking right inside the van. In big cities their number about doubled in ten years, and now parks get them too.' }],
 };
 // 日本語版の説明。昔の暮らしを知らない今の子に向けて、書き下ろしたもの(英語の訳ではない)。番号と、出る物は英語とまったく同じ
@@ -330,7 +330,7 @@ const JA = {
   demae: ['出前', { 1975: '店の人が「おかもち」という箱で、料理を器のまま運んでくれる。食べ終わった器は玄関の外へ。あとで取りにきてくれた。', 2005: '店の人が、自分の店の料理を届ける。バイクのうしろのばねは、汁をこぼさないための物。やっている店は、ずいぶん減った。' }],
   pizahai: ['ピザの配達', { 1975: '電話をすると、焼きたてを家まで届けてくれる。1988年ごろから、こういう店が次々にできた。', 1991: '電話をすると、焼きたてを家まで届けてくれる。雨にぬれにくい、屋根のついた三輪のバイクが目じるし。' }],
   pizaya: ['ピザのお店', '食べる席はない。注文を受けて、焼いて、家まで届けるための店。窓口で受け取って、持って帰ることもできる。'],
-  ryorihai: ['四角いバッグ', { 1975: 'スマホのアプリに登録した人が、いろいろな店の料理を運ぶ。日本では2016年に始まった。', 2020: '家ですごす人がふえた2020年に、一気にふえた。会わずに玄関の前に置いてもらう「置き配」が広まったのも、このころ。' }],
+  ryorihai: ['料理の配達', { 1975: 'スマホのアプリに登録した人が、いろいろな店の料理を運ぶ。日本では2016年に始まった。', 2020: '家ですごす人がふえた2020年に、一気にふえた。会わずに玄関の前に置いてもらう「置き配」が広まったのも、このころ。' }],
   kitchin: ['キッチンカー', { 1975: '車の中で作って売る、動くお店。昼どきに、会社の多い所へやってくる。', 2012: '車の中で作って売る、動くお店。都会では10年で2倍ほどにふえて、会社の近くだけでなく、公園にも来るようになった。' }],
 };
 // 場所の札に出す説明。部屋の種類と番号、なければ種類だけ
