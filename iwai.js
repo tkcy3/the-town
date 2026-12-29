@@ -135,6 +135,5 @@ function outside(h) { const { G, L, box, tint, dk, vis, nf, n, tk, m, tree, glyp
     R(-4, by + 6, 9, 3, w); R(-5, by + 3, 11, 3, w); if (y < 1998) { R(-3, by + 13, 2, 3, w); R(2, by + 13, 3, 3, w); } R(-3, top - 1, 2, 8, W2); R(-3, top, 4, 1, w); if (mf < 716) { R(4, by + 9, 3, 3, dk('#f0a0b8')); R(5, by + 8, 2, 2, dk('#ffffff')); }
     if (mf > 703 && mf < 716) for (let i = 0; i < 46; i++) { const q = (tk * 1.1 + i * 13) % 40, x = a + 26 + (i * 37 % 96) + Math.sin(q / 4 + i) * 3, Y = 42 - q; if (Y > 3) box(Math.round(x), Math.round(Y), y < 1996 && i % 2 ? 1 : 2, 1, C(y < 1996 && i % 2 ? '#ffffff' : ['#f8a8c0', '#ffffff', '#f0708a', '#fff0b0'][i & 3])); }
     if (mf >= 716.4 && mf < 718.4) { const f = (mf - 716.4) / 2, x = bx + 4 + f * 38, Y = by + 16 + Math.sin(f * Math.PI) * 26; box(Math.round(x), Math.round(Y), 4, 4, C('#f0a0b8')); box(Math.round(x) + 1, Math.round(Y) - 4, 2, 2, C('#5a9a5a')); } } }
-/* 行列のどこにいるか。追いかけるカメラと目印に使う */ const px = (u, p) => p.tr0 && p.hare && /^h_/.test(p.act) && /^(jinja|chapel)$/.test(u.t) ? u.x + spot(u, p, 0, 0, 0)[0] : null;
-root.IWAI = { px, mura, siv, misaDay, wear, yobu, seijin, SN, build, name, set, plan, clear, fit, is, days, outside, covers, place, CHA, KAN, init: h => { h1 = h; } };
+root.IWAI = { mura, siv, misaDay, wear, yobu, seijin, SN, build, name, set, plan, clear, fit, is, days, outside, covers, place, CHA, KAN, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);

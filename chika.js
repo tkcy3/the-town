@@ -34,7 +34,7 @@ function reach(G, p, l) { if (l.k === 'H') { p.st = 15; p.k = 0; return true; } 
 function step(G, p, next, dt) { const l = p.legs[0], gone = o => { p.st = 0; p.o = o; p.legs = []; p.town = 'Z'; p.b = -1; p.f = 1; p.y = 0; p.bu = 0; }; if (!l) { p.st = 2; return next(p); }
   if (p.st === 15) { const n = Math.abs(l.y1 - l.y0); p.k += dt * 34 / n; const k = Math.min(1, p.k); p.x = l.x0 + (l.x1 - l.x0) * k; p.y = l.y0 + (l.y1 - l.y0) * k; p.dir = l.x1 > l.x0 ? 1 : -1; p.ph += dt * 40; if (k >= 1) { p.y = l.y1; p.f = l.f; p.b = l.b; p.legs = p.legs.slice(1); if (l.f === 1) p.gd = root.MIND.arm(G, p); p.st = 2; next(p); } return; }
   const m = G.abs(); if (p.st === 16) { for (const q of runs(G)) if (q.d === l.d && q.door >= 1 && q.e < DW - .4) { p.st = 17; p.bu = q.id; return; } if (m > 1455 || G.since(p) > 40 && G.since(p) < 1300) gone(l.out); return; }
-  const e = m - Math.abs(p.bu); p.x = pos(l.d, e) + 14 + p.id * 29 % (TL - 28); p.y = B2; p.dir = l.d; if (l.inn) { if (e >= .25) { p.bu = 0; p.x = Math.max(PX[0] + 8, Math.min(PX[1] - 8, p.x)); p.legs = p.legs.slice(1); p.st = 2; next(p); } } else if (e > DW + 2.4 || e < -2) gone(l.out); }
+  const e = m - Math.abs(p.bu); p.x = pos(l.d, e, G.ima ? 22 : 1) + 14 + p.id * 29 % (TL - 28); p.y = B2; p.dir = l.d; if (l.inn) { if (e >= .25) { p.bu = 0; p.x = Math.max(PX[0] + 8, Math.min(PX[1] - 8, p.x)); p.legs = p.legs.slice(1); p.st = 2; next(p); } } else if (e > DW + 2.4 || e < -2) gone(l.out); }
 const where = p => p.st === 17 ? Math.abs(p.x - TX) > 1500 ? null : [p.x, B2 + 2] : [p.x, p.y + p.z];
 // ---------- 一日の予定 ----------
 const at = (p, t) => { let e = p.plan[0]; for (const q of p.plan) if (q[0] <= t) e = q; return e; };
