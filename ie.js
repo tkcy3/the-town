@@ -9,7 +9,7 @@ function link(G) { const E = G.E0, M = root.MIND, used = new Set(); L = []; for 
 // 店の上の階に住む人は、店の家族の親族。[上の階の人, 店の家族, つながりのもとの苗字を持つ人の側(0=上の階の人が店の家の生まれ 1=店の人が上の階の家の生まれ)]
 const SHIN = [['t0.4', 's2.3', 0], ['t0.4', 's2.4'], ['t0.4', 's2.5'], ['t0.6', 's2.6', 1], ['t0.1', 's2.5', 0], ['t0.1', 's2.6'], ['t0.1', 's2.0'], ['t1.3', 's4.2', 0], ['t1.3', 's4.3'], ['t1.3', 's4.4'], ['t1.5', 's4.1', 1], ['t1.1', 's4.0', 0], ['t2.3', 's6.0', 0], ['t2.1', 's6.0', 0]];
 function shin(G) { for (const [a, b, s] of SHIN) { if (s == null) continue; const p = G.E0.at('', a), q = G.E0.at('', b), z = s ? q : p, g = s ? p.fam : q.fam; z.kyu = g; if (z.mae != null) { const w = G.people[z.mae]; w.fam = g; w.name = g + ' ' + w.giv; if (w.haha) { for (const o of [w.haha, w.chichi]) o.ko = o.ko.filter(c => c !== w); w.haha = w.chichi = null; } } } }
-const shinOf = (G, p) => p.tl && p.kind === 'home' ? SHIN.map(([a, b]) => { const x = G.E0.at('', a), z = G.E0.at('', b); return x === p ? z : z === p ? x : null; }).filter(q => q && !q.gone) : [];
+const shinAll = (G, p) => SHIN.map(([a, b]) => { const x = G.E0.at('', a), z = G.E0.at('', b); return x === p ? z : z === p ? x : null; }).filter(Boolean); const shinOf = (G, p) => p.tl && p.kind === 'home' ? SHIN.map(([a, b]) => { const x = G.E0.at('', a), z = G.E0.at('', b); return x === p ? z : z === p ? x : null; }).filter(q => q && !q.gone) : [];
 // 建物を貸している大家さん。歯医者さんの上、店をたたんで一階を貸した家
 const OOYA = { s10: 1975, s5: 2004, s3: 2015 }, ooya = (G, p) => { if (!p.tl || p.gone || p.kind !== 'home') return false; const y = OOYA[p.tl.k], f = p.home && p.home.folk; return !!(y && yr(G) >= y && f && p.age > 30 && f[0] === p); };
 // 誕生日などは、若者たちの一生が決まってから
@@ -29,5 +29,5 @@ function life(G, p) { if (p.lf2) return p.lf2; const K = root.KOYOMI, l = [], b 
   /* 子ども */ const kids = q => E.list.filter(c => c !== q && c.tl.k === q.tl.k && c.tl.iv[0][0] === c.tl.born && c.fam === q.fam && c.tl.born - q.tl.born > 17 && c.tl.born - q.tl.born < 46 && on(c.tl.born) && (!q.ie || c.tl.born >= q.ie.y)); if (!E.list.some(q => q !== p && q.fam === p.fam && q.tl.k === p.tl.k && q.tl.f === p.tl.f && kids(q).some(c => kids(p).includes(c)) && Math.abs(q.tl.born - p.tl.born) > 14)) for (const c of kids(p)) ev(c.tl.born, '', 'ko', c.giv, c.bn.m, c.bn.d);
   if (root.KOI) root.KOI.life(G, p, (y, n, k, v) => l.push({ y, n, k, v }), K); return p.lf2 = l.filter(e => e.n != null).sort((a, c) => a.y - c.y || a.n - c.n); }
 const has = p => !!(p.kind === 'home' && p.tl && p.bn && p.tl.k !== 'crew' && !/^a/.test(p.tl.k)), back = G => G.E0.list.flatMap(p => p.tl.iv.slice(1).map((v, i) => v[2] === p.tl.iv[i][2] ? [v[0], p] : null).filter(Boolean));
-root.IE = { wedN, shinOf, ooya, link, fin, set, now, soto, life, has, back, pairs: () => L };
+root.IE = { shinAll, wedN, shinOf, ooya, link, fin, set, now, soto, life, has, back, pairs: () => L };
 })(typeof window !== 'undefined' ? window : globalThis);

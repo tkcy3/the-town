@@ -84,5 +84,5 @@ function street(h) { const { G, L, box, dk, vis, tk } = h, sea = h.sea; for (let
 const famOf = id => okt(wx(Math.abs(id) * 7 + 5, 71)), famS = id => FAM[Math.floor(wx(Math.abs(id) * 7 + 5, 71) * FAM.length)];
 function give(born, fe, id, fam, seen) { const e = ERA.find(e => born <= e[0]), L = e[fe ? 2 : 1]; let i = Math.floor(wx(id, 73) * L.length); for (let k = 0; k < L.length; k++) { const n = fam + L[i]; if (!NG.has(n) && !(seen && seen.has(n))) break; i = (i + 1) % L.length; } if (seen) seen.add(fam + L[i]); return L[i]; }
 const mindOf = (id, age) => { const T = age < 6 ? YOUNG : age < 16 ? CHILD : age > 65 ? OLD : ADULT; return T[Math.floor(wx(id * 5 + 2, 79) * T.length)]; };
-root.MIND = { ng: NG, fam: famOf, famS, give, mind: mindOf, make, plan, arm, hold, rate, seats, pose, mark, book, street, cats, DUR };
+root.MIND = { nan: (b, f) => ERA.find(e => b <= e[0])[f ? 2 : 1], ng: NG, fam: famOf, famS, give, mind: mindOf, make, plan, arm, hold, rate, seats, pose, mark, book, street, cats, DUR };
 })(typeof window !== 'undefined' ? window : globalThis);
