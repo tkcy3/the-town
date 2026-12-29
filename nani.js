@@ -118,7 +118,8 @@ const EV = { hatsu: 'hatsumode', seijin: 'seijin', dondo: 'dondo', setsu: 'setsu
 const UI = { b: 'What’s this?', off: 'Hide the marks', none: 'Nothing to explain right here. Try a street, a home or the shrine.', how: ['What’s this?', 'Tap the “?” at the top right and small marks appear on things you may not know. Tap a mark to read about it. Tapping the thing itself works too'] };
 
 const yr = G => G.year || root.ERA.Y0, FH = 36, HW = () => root.HOME.HW;
-const text = (id, y) => { const n = NOTES[id]; if (!n) return null; let s = n[1]; if (typeof s === 'object') { let b = ''; for (const k in s) if (+k <= y) b = s[k]; s = b; } return s ? [n[0], s] : null; };
+/* ゲームの字では「’」「“」が全角の幅になるので、出すときはまっすぐな記号に */ const sq = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); UI.b = sq(UI.b); UI.none = sq(UI.none); UI.how = UI.how.map(sq);
+const text = (id, y) => { const n = NOTES[id]; if (!n) return null; let s = n[1]; if (typeof s === 'object') { let b = ''; for (const k in s) if (+k <= y) b = s[k]; s = b; } return s ? [sq(n[0]), sq(s)] : null; };
 const place = u => u && !u.units && (PLACE[u.t + u.v] || PLACE[u.t]) || '';
 // ---------- 街にある物 ---------- いま映っている範囲にある、説明のある物。[番号, 左, 上, 幅, 高さ, 大事さ]。上は地面からの高さで、絵を描くときの box と同じ
 function list(G, x0, x1, y0, y1) {
