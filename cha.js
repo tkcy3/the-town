@@ -54,6 +54,6 @@ function taore(box, dk, x, Y, k) { const K = dk('#22262c'); box(x - 6, Y + 2, 5,
 // ---------- 言葉 ----------
 const say = (p, G, t, to) => on(G, p) && p.kind !== 'oma' ? t(p.cha === 4 ? 'cha.ushiro' : p.kind === 'oya' && p.ko && p.ko.cha === 4 && p.ko.st === 2 ? 'cha.oya' : p.kl && p.kl.v > 3 && !p.kid && !G.weekend() && !root.KYU.nagai(G) && G.min < 960 ? 'cha.koso' : 'cha.noru', { to }) : '';
 // 送り迎えを自転車でする家は、坂の上から来る
-const okuri = (G, o) => !G.wea && noseru(G, o) ? 'V' : '';
+const okuri = (G, o) => !G.wea && o.home !== 'W' && noseru(G, o) ? 'V' : '';
 root.CHA = { okuri, kimeru, on, fast, kakure, noru, outside, say, motsu, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);

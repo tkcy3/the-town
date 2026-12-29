@@ -70,5 +70,5 @@ const sky = (G, b) => { const y = yr(G), k = Math.max(0, Math.min(1, (y - 1970) 
 // 街と街のあいだの家。1軒ずつ増えていく
 const built = (G, k, x, s) => { const y = yr(G); return k === 'house' ? 1970 + s % 37 <= y : k === 'danchi' ? 1974 + s % 14 <= y : k === 'pylon' ? y > 1979 : true; };
 const zone = (G, x) => x < G.SA + G.TL + 170 ? Y.A : x >= G.st.B.x - 60 && x < G.M.x - 30 ? Y.B : x >= G.M.x - 30 && x < G.WB + 6 ? Y.M : x > G.D.x - 40 && x < G.D.end + 60 ? Y.D : 0, open = (G, x) => yr(G) >= zone(G, x);
-root.ROSEN = { homes: () => far ? far.filter(f => f.gk).map(f => f.p) : [], ine, kakashi, Y, dy, mark, names, set, clean, track, land, works, ground, fumiA, fumiB, near, cross, sky, built, open, openL, west };
+root.ROSEN = { gen, kinjo: a => (far || []).filter(f => f.p.kind === 'near' && (a || /^(kid|tod)$/.test(f.p.role))), homes: () => far ? far.filter(f => f.gk).map(f => f.p) : [], ine, kakashi, Y, dy, mark, names, set, clean, track, land, works, ground, fumiA, fumiB, near, cross, sky, built, open, openL, west };
 })(typeof window !== 'undefined' ? window : globalThis);
