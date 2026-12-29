@@ -33,7 +33,8 @@ const KI = /^(waka2|visit|reg|home|near|staff)$/;
 /* 服を選ぶ前に、今日の姿を決める。もとの服の名前にもどしておき、あとで差しかえる */
 function mae(G, p) { const w = p.w; if (!w || p.kid || !KI.test(p.kind)) return; if (w.hyd !== G.day) { w.hyd = G.day; const y = yr(G), k = y * 1000 + p.age * 4 + (p.yk ? root.GAKKO.nend(G) - y + 1 : 0); if (w.hyk !== k) { w.hyk = k; if (p.fit === 'hay') p.fit = ''; const h = w.hay = make(G, p) || 0; w.hc = h && h.hc || 0; w.ht = h && h.ht || 0; w.hh = h && h.hh || 0; p._s = -1; } } if (p.fit === 'hay') p.fit = w.hay.k0; }
 function ato(p) { const w = p.w, h = w && w.hay; if (!h) return; if (p.fit === h.k0) { if (p.body === h.b && p.b0 === h.b0) p.fit = 'hay'; else A.WEAR.put(p, 'hay'); } }
+/* 一日の始まりに、まだ街に来ていない人の姿も決めておく。さがす画面の顔と、来たときの姿がそろう */ function asa(G) { for (const p of G.people) if (!p.gone && p.w) { mae(G, p); ato(p); } }
 /* 年が変わったら、いったん元の服へ。街の外で暮らす人に、前の年の姿が残らないように */ function kesu(G) { const y = yr(G); if (G.hyy === y) return; G.hyy = y; for (const p of G.people) { const w = p.w; if (!w || !w.hay) continue; if (p.fit === 'hay') { p.fit = ''; A.WEAR.put(p, 'off'); } w.hay = w.hc = w.ht = w.hh = 0; w.hyd = w.hyk = -1; p._s = -1; } }
 /* ゲームセンターにいる不良。学校の服の名前で返す */ const gs = (G, p) => p.yk && p.w.hay && p.w.hay.wr ? 'kou' : '';
-root.HAYARI = { set: kesu, mae, ato, gs, waru, furyo, DAN, HADE, nagai };
+root.HAYARI = { set: kesu, asa, mae, ato, gs, waru, furyo, DAN, HADE, nagai };
 })(typeof window !== 'undefined' ? window : globalThis);
