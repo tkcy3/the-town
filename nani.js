@@ -118,6 +118,16 @@ const NOTES = {
   bento: ['Bento', 'A lunch packed in a box: rice, a few small dishes, and usually something that makes you smile when you lift the lid.'],
   nabe: ['Nabe', 'One pot in the middle, and everybody eats from it. At the end, noodles or rice go into what’s left of the broth.'],
   shime: ['Shime', 'The bowl that closes the night. After drinks, quite a few people find room for ramen.'],
+  // ---------- 会社の机 ---------- 絵と年は dougu.js
+  tegaki: ['Paperwork', 'Every document is written by hand and every sum is done on a calculator. To fix a mistake, you cross it out and press your seal beside it.'],
+  wapro: ['Wapuro', 'Short for “word processor,” a machine that only types and prints. Good handwriting or bad, everyone’s letters come out neat.'],
+  fax: ['Fax', { 1975: 'Sends a sheet of paper down the telephone line. Some people phone right afterwards to ask if it arrived.', 2010: 'E-mail is everywhere, yet orders still arrive by fax. In a survey for 2022, about four in ten people used it at work.' }],
+  pasokon: ['Pasokon', { 1975: 'The personal computer. At first a room has only one or two, so people take turns. The screen is a glass tube, deep and heavy.', 1999: 'One computer for each person is becoming normal, and news that came by phone or fax now comes by e-mail.' }],
+  usugata: ['Flat screen', 'No more glass tube, so there is room on the desk again. Around 2001 these began to take over from the deep, heavy screens.'],
+  notepc: ['Nōto pasokon', { 1975: 'A laptop, a “notebook computer.” Fold it up and carry it along to the meeting.', 2020: 'The same laptop works at the office and at home, and meetings can happen on its screen.' }],
+  jimuden: ['Office phone', { 1975: 'A black dial telephone shared by the whole room. Whoever answers asks who the call is for, then goes to fetch them.', 1984: 'Press a button to pass a call to another desk. Picking up quickly and giving the company’s name is often a newcomer’s first job.' }],
+  seizudai: ['Drafting table', 'A big tilted board. Plans are drawn on paper with a ruler and pencil. Later this work moved to the computer screen.'],
+  densan: ['Densan-shitsu', 'The computer room. Big cabinets stand in a row, and the turning reels of tape hold the company’s figures.'],
 };
 // 日本語版の説明。昔の暮らしを知らない今の子に向けて、書き下ろしたもの(英語の訳ではない)。番号と、出る物は英語とまったく同じ
 const JA = {
@@ -236,6 +246,16 @@ const JA = {
   bento: ['お弁当', '朝作って、昼に食べる。だから、さめてもおいしいおかずが選ばれる。ふたを開けるときが、いちばんの楽しみ。'],
   nabe: ['鍋', '一つの鍋を、みんなでかこむ。具を食べ終わったら、味のしみたしるに、ごはんやめんを入れて最後まで食べる。'],
   shime: ['しめのラーメン', 'お酒を飲んだ帰りに、最後に食べる一杯。「これで、おしまい」にするので「しめ」という。'],
+  // ---------- 会社の机 ----------
+  tegaki: ['手書きの書類', '会社の書類は、どれも手で書いた。計算は電卓で。書きまちがえたら、線を引いて直し、はんこを押した。'],
+  wapro: ['ワープロ', '文章を打って、印刷するための機械。「ワードプロセッサー」を短くした名前。字が苦手な人も、きれいな書類が作れるようになった。'],
+  fax: ['FAX', { 1975: '紙に書いた物を、電話の線でそのまま送る機械。送ったあとで「届きましたか」と電話をかける人もいた。', 2010: 'メールが広まっても、注文書などはFAXという会社がある。2022年度の調査でも、10人に4人ほどが仕事で使っていた。' }],
+  pasokon: ['パソコン', { 1975: 'はじめは、部屋に一台か二台。使いたい人が順番を待った。画面の中はガラスの管なので、奥行きがあって重い。', 1999: '一人に一台が、あたりまえになっていくころ。電話やFAXで知らせていたことが、メールで届くようになった。' }],
+  usugata: ['薄い画面', 'ガラスの管がなくなって、机の上が広くなった。2001年ごろから、分厚い画面と入れかわっていった。'],
+  notepc: ['ノートパソコン', { 1975: 'たたんで持ち歩けるパソコン。会議の部屋へも、そのまま持っていける。', 2020: '会社でも家でも、同じ一台で仕事をする。会議も、この画面ごしにできるようになった。' }],
+  jimuden: ['会社の電話', { 1975: 'みんなで使う黒電話。だれあての電話かを聞いて、その人を呼びにいく。', 1984: 'ボタンで、ほかの机へつなげる電話。鳴ったらすぐ出て会社の名前を言うのが、新人の最初の仕事、ということも多かった。' }],
+  seizudai: ['製図台', 'ななめの大きな板に紙をはり、定規と鉛筆で図面を引く。のちに、パソコンの画面で引くようになった。'],
+  densan: ['電算室', '「電子計算機」の部屋。大きな箱がならび、くるくる回るテープに、会社の数字が記録されている。'],
 };
 // 場所の札に出す説明。部屋の種類と番号、なければ種類だけ
 const PLACE = { mise3: 'dagashi', mise4: 'tokoya', mise8: 'record', mise9: 'video', mise7: 'tofu', mise15: 'gyoza', mise16: 'chuka', mise18: 'wagashi', mise21: 'gyudon', shop17: 'sozai', shop18: 'ocha', food1: 'udon', food2: 'yakitori', food3: 'curry', food5: 'chuka', food6: 'tonkatsu', food8: 'teishoku', ramen0: 'ramen', ramen1: 'sushi', izak4: 'oden', izak5: 'yakiniku', izak: 'izakaya', bar2: 'snack', kara: 'karaoke', cafe0: 'kissaten', cafe3: 'manga', rest2: 'famiresu', conv: 'konbini', koban: 'koban', dote: 'dote', sento: 'sento', jinja: 'jinja', otera: 'otera', ekai: 'kaisatsu', ebai: 'kiosk', chapel: 'chapel' };
@@ -259,6 +279,7 @@ function list(G, x0, x1, y0, y1) {
     if (u.t === 'home') { if (!u.h || u.aki || u.rest || Y < y0 || Y - 24 > y1) continue; ie = 1; const S = root.HOME.style(u), A = (id, a, q, w, h, p) => add(id, u.x + (S.m ? HW() - a - w : a), Y - q, w, h, p);
       u.h.z.forEach((z, i) => { const a = S.zx[i], w = z[1], t = z[0]; if (t === 'door') A('genkan', a + 2, 6, w - 4, 17); else if (t === 'futon') A('futon', a + 2, 15, w - 5, 8); else if (t === 'bath') A('ofuro', a + 12, 11, w - 18, 9); else if (t === 'kotatsu' || t === 'tatami') { if (y < 2006) A('tv', a + w - 13, 2, 12, 20, 2); if (y < 1998) A('denwa', a + w - 24, 10, 7, 13, 2); const v = (S.v + i * 5) % 3; if (v === 0) A('shoji', a + 4, 2, 16, 13); if (v === 2) A('tokonoma', a + 4, 2, 15, 14); } });
       if (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) A('kotatsu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 3, 15, 22, 8, 2); ie = 0; continue; }
+    /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h); continue; }
     if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); add('gyunyu', u.x + 50, 21, 13, 16); } continue; }
     if (/^(jinja|otera|dote|ekai|ebai)$/.test(u.t)) continue; const id = place(u); if (id) add(id, u.x + u.w / 2 - 14, u.t === 'chapel' ? 60 : Y - 2, 28, 20); }
   // 商店街
