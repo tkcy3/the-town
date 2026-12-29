@@ -11,6 +11,8 @@ const NOTES = {
   genkan: ['Genkan', 'The entrance, where shoes come off. “Tadaima,” I’m home, says the one coming in. “Okaeri,” welcome back, says the one inside.'],
   ofuro: ['Ofuro', 'The bath at home. You wash and rinse first, then soak, so the whole family can share the same hot water.'],
   tv: ['Terebi', { 1975: 'The family television, a deep wooden box on legs. To change the channel you get up and turn a dial, so the youngest usually gets the job.', 1986: 'The family television, still a deep and heavy box. The picture is made inside a big glass tube.' }],
+  eakon: [{ 1975: 'Kura', 1993: 'Eakon' }, { 1975: 'A “cooler,” an air conditioner. In 1975 only about one home in six has one, so on hot days it’s nice to have a friend who does.', 1985: 'About half of all homes have one now. Most can only cool, not heat, so everybody calls it a “cooler.”', 1993: 'It cools in summer and heats in winter, so the name has changed to “eakon,” short for air conditioner. By 1995 three homes in four had one.', 2011: 'In the summer of 2011 electricity was short, and everybody took care not to use too much. The advice was to set the room at 28°C.', 2020: 'On very hot days people are now told not to hold back, but to switch it on. By 2020 over nine in ten public school classrooms had one, too.' }],
+  senpuki: ['Senpuki', { 1975: 'An electric fan. Say “aaah” into it and your voice comes back all wobbly. Every child tries it, every summer.', 1995: 'Homes with an air conditioner still bring out the fan. It carries the cool air into every corner.', 2011: 'It uses very little power, so in the summer of 2011 everybody wanted one. In May of that year, shops sold over four times as many as the year before.' }],
   denwa: [{ 1975: 'Kuro-denwa', 1986: 'Push-phone' }, { 1975: 'The black family telephone. Put a finger in the dial and turn it once for each digit. Until 1985 a home’s first telephone was rented, not bought.', 1986: 'Buttons instead of a dial, but still one telephone, on one cord, for the whole family. Everybody hears when a friend calls.' }],
   hina: ['Hina dolls', 'Dolls in layered court robes, set out before March 3 with a wish for daughters to grow up healthy and happy.'],
   koinobori: ['Koinobori', 'Carp streamers for Children’s Day, May 5. A carp can swim up a strong river, and families hope their children will grow up just as tough.'],
@@ -21,6 +23,11 @@ const NOTES = {
   antenna: ['Antena', 'A television antenna, shaped a little like a fish bone. It has to point the right way, or the picture goes fuzzy.'],
   postbox: ['Maru-posuto', 'The round red mailbox. New ones are square, but some of these are still repainted, loved and in use.'],
   akadenwa: ['Aka-denwa', 'A red public telephone, looked after by the shop. Ten yen buys three minutes in town, so people come with a stack of coins.'],
+  pokeberu: ['Poke-beru', { 1987: 'A pager. Call it, and the digits you press appear on the screen. Friends read them as words: 0840 sounds like “ohayo,” good morning.', 1994: 'A pager, now with letters too. People tap out messages on the buttons of a pay phone, very fast. The number 14106 reads as “I love you.”' }],
+  keitai: ['Keitai', { 1996: 'A telephone you can carry. Pull out the little antenna to talk. Half the fun is choosing a tune for the ring and letting your friends hear it.', 2000: 'It folds shut with a snap. Thumbs fly over the keys, and a friend you made by e-mail is a “meru-tomo.” Now there’s a camera in it, too.', 2010: 'As smartphones spread, phones with buttons got a nickname, “gara-kei.” Some people can type on them without looking.' }],
+  sumaho: ['Sumaho', { 2009: 'A telephone you work by touching the screen. Map, camera and music, all in one. A picture you take of yourself is a “jidori.”', 2020: 'Used more for videos and shopping than for calls. When something spreads overnight, people say it “bazuru,” from the English “buzz.”' }],
+  kuruma: ['Kuruma', { 1975: 'The family car is called “my car,” even when it’s somebody else’s. In 1975 about one home in two has one. The windows wind down by hand.', 1986: 'More and more windows open at the touch of a button. People record their favorite songs on a cassette and go for a drive.', 1996: 'Tall minivans are popular, with room for the whole family. A screen on the dashboard shows the way, so the big map book stays home.', 2008: 'Many of these are “kei,” a class of small, light cars with yellow number plates. They’re tall, so there’s more room inside than you’d think.', 2018: 'SUVs are everywhere now. Since 2021, newly designed cars have had to come with brakes that act by themselves.' }],
+  taxi: ['Takushi', { 1975: 'Don’t touch the back door. The driver opens and closes it for you with a lever. Visitors are always surprised.', 1987: 'Business is booming, and late at night a free taxi is hard to find. Some people wave a 10,000-yen note to stop one. Later this time was called “the bubble.”', 1992: 'Raise your hand and it stops. The driver opens the back door for you, so there’s no need to touch it.', 2018: 'New taxis are taller, with a low floor, so it’s easy to climb in with big bags. Many people call one with their phone.' }],
   midori: ['Phone booth', 'Green telephones take a prepaid card as well as coins, so nobody has to keep feeding in ten-yen pieces.'],
   jihanki: ['Jihanki', { 1975: 'A vending machine. They stand outside shops and in stations, ready day and night.', 1977: 'A vending machine. Many sell hot drinks right beside the cold ones, and a warm can is a small joy on a winter evening.' }],
   fumikiri: ['Fumikiri', 'A level crossing. The bell clangs, the bars come down, and everybody waits together for the train.'],
@@ -139,6 +146,8 @@ const JA = {
   genkan: ['玄関', 'くつをぬぐ所。出かける人は「行ってきます」、帰った人は「ただいま」。ぬいだくつは、つま先を外に向けてそろえる。'],
   ofuro: ['お風呂', '先に体を洗ってから、湯ぶねに入る。だから、家族みんなが、同じお湯で順番にあたたまれる。'],
   tv: [{ 1975: 'ブラウン管テレビ', 1986: '箱のようなテレビ' }, { 1975: '木の箱に、足がついている。番組をかえるときは、ここまで来てつまみを回す。だから「チャンネルを回す」という。', 1986: '中に大きなガラスの管が入っていて、それで絵をうつす。だから箱のように分厚くて、とても重い。' }],
+  eakon: [{ 1975: 'クーラー', 1993: 'エアコン' }, { 1975: '部屋を冷やす機械。1975年に、これがある家は6軒に1軒くらい。友だちの家にあると、なかなか帰りたくない。', 1985: '半分の家につくようになった。冷やすだけで、あたためられないものが多い。だから、みんな「クーラー」とよぶ。', 1993: '冷やすのも、あたためるのも、これ一台。だから「エアコン」。1995年には、4軒のうち3軒にあった。', 2011: '2011年の夏は、電気が足りなくならないように、みんなで使い方に気をつけた。部屋は28度、がめやす。', 2020: '暑い日は、がまんしないで使おう、とよびかけられる。公立の小中学校の教室も、2020年には、9割をこえてエアコンつき。' }],
+  senpuki: ['扇風機', { 1975: '羽根に向かって「あー」と言うと、声がふるえて、ちがう人みたいに聞こえる。首をふる向きに合わせて、体も動く。', 1995: 'エアコンのある家でも、しまわない。冷たい空気を、部屋のすみまで運んでくれる。二つを、いっしょに使う。', 2011: '2011年の夏は、電気をあまり使わないので大人気。5月に売れた数は、前の年の4倍をこえた。羽根の見えないものも出てきた。' }],
   denwa: [{ 1975: '黒電話', 1986: 'プッシュホン' }, { 1975: '穴に指を入れて、番号の数だけ回す。電話機は借りるもので、好きな電話を自分で買えるようになったのは1985年から。', 1986: '回すかわりに、ボタンを押す電話。家に一台で、線もつながっているので、友だちとの話は家族に聞こえてしまう。' }],
   hina: ['ひな人形', '女の子が元気に育つように、と願ってかざる。箱から出して、お祭りがすんだら、またしまう。会えるのは、一年に少しの間だけ。'],
   koinobori: ['こいのぼり', '子どもがたくましく育つように、と願ってあげる。庭のないマンションでは、ベランダにつける小さなものを選ぶ家もある。'],
@@ -149,6 +158,11 @@ const JA = {
   antenna: ['屋根のアンテナ', 'テレビの電波を受けとる、魚の骨のような形。電波の来るほうへ向けて立てる。向きがずれると、画面が乱れた。'],
   postbox: ['丸いポスト', '新しいポストは、四角い形。丸いポストは少しずつへったが、赤いペンキをぬり直して、大切に使っている所もある。'],
   akadenwa: ['赤電話', 'お店の前の公衆電話。近くなら、10円で3分話せる。長く話したい人は、10円玉をたくさん用意した。'],
+  pokeberu: ['ポケベル', { 1987: '電話をかけてもらうと、画面に数字が出る小さな機械。「0840」は「おはよう」、「4649」は「よろしく」。みんなで読み方を考えた。', 1994: '数字のほかに、カタカナも送れるようになった。公衆電話のボタンを、すばやく押してメッセージを打つ。「14106」は「あいしてる」。' }],
+  keitai: ['携帯電話', { 1996: '持って歩ける電話。小さなアンテナをのばして話す。呼び出し音を好きな曲に変えて、友だちに聞かせるのが楽しい。', 2000: '二つに折りたたむ電話。パカッと開いて、親指でメールを打つ。メールで知り合った友だちは「メル友」。カメラもつくようになった。', 2010: 'スマホがふえて、ボタンのついた携帯は「ガラケー」とよばれるようになった。画面を見ないで文字を打てる人もいる。' }],
+  sumaho: ['スマホ', { 2009: '画面を指でさわって使う電話。地図も、カメラも、音楽も、これ一台。自分で自分の写真をとるのが「自撮り（じどり）」。', 2020: '電話よりも、動画や買いものに使うことが多い。話題がいっきに広まることは「バズる」。歩きながら見るのは、あぶない。' }],
+  kuruma: ['車', { 1975: '家で持つ車を「マイカー」という。1975年は、まだ二軒に一台くらい。窓は、ハンドルをくるくる回して開ける。', 1986: '窓が、ボタン一つで開く車がふえた。好きな曲をカセットテープに入れて、ドライブに行く。1990年には、一軒に一台をこえた。', 1996: '家族みんなで乗れる、背の高い「ミニバン」がふえた。地図の本のかわりに「カーナビ」が道を教えてくれる。', 2008: '「軽（けい）」とよばれる、小さな車がふえた。黄色いナンバーが目印。背が高いので、中は見た目より広い。', 2018: '車体の高い「SUV」がふえた。ぶつかりそうなときに止まる「自動ブレーキ」は、2021年から、新しい型の車につく決まり。' }],
+  taxi: ['タクシー', { 1975: '後ろのドアは、運転手さんが手元のレバーで開けてくれる。自分では開けない。外国から来た人は、びっくりする。', 1987: '景気がよくて、夜おそくは、なかなかつかまらない。1万円札をふって止める人もいた。この時代は、あとで「バブル」とよばれた。', 1992: '手をあげると止まってくれる。後ろのドアは、運転手さんが開けてくれるので、さわらなくていい。', 2018: '背が高くて床の低い、新しい形の車がふえた。大きな荷物があっても乗りやすい。道で待たずに、スマホで呼ぶ人もふえた。' }],
   midori: ['電話ボックス', '緑の電話は、10円玉のほかに「テレホンカード」でもかけられる。スマホのないころ、外からの連絡はここから。'],
   jihanki: ['自動販売機', { 1975: 'お金を入れると、飲みものが出てくる機械。お店が閉まったあとでも買えるのが、うれしいところ。', 1977: '一台で、あたたかい缶も冷たい缶も買える。この機械が世に出たのは1976年。冬の帰り道の、小さな楽しみになった。' }],
   fumikiri: ['踏切（ふみきり）', '線路と道が交わる所。電車が多いと、なかなか開かない。線路を高い所に上げれば、いらなくなる。'],
@@ -271,13 +285,16 @@ const yr = G => G.year || root.ERA.Y0, FH = 36, HW = () => root.HOME.HW;
 const text = (id, y) => { const n = (ja() ? JA : NOTES)[id]; return n ? [sq(toshi(n[0], y)), sq(toshi(n[1], y))] : null; };
 const place = u => u && !u.units && (PLACE[u.t + u.v] || PLACE[u.t]) || '';
 // ---------- 街にある物 ---------- いま映っている範囲にある、説明のある物。[番号, 左, 上, 幅, 高さ, 大事さ]。上は地面からの高さで、絵を描くときの box と同じ
-function list(G, x0, x1, y0, y1) {
+let RD = null; /* 走る車。画面があるときだけ */
+function list(G, x0, x1, y0, y1, all) {
   const y = yr(G), m = G.min, k = G.ek, o = G.C, K = root.KOYOMI, n = G.wdOf ? G.day - G.wdOf(y) : -99, D = (a, b) => K.no(y, a, b), out = [], vis = (x, w) => x + w > x0 && x < x1;
   const add = (id, x, Y, w, h, p) => { const cx = x + w / 2, cy = Y - h / 2; if (cx > x0 && cx < x1 && cy > y0 && cy < y1) out.push([id, x, Y, w, h, p || 1, ie]); }; let ie = 0;
   // 部屋と店
   for (const u of G.units) { const b = u.b; if (u.gone || b.gone || b.hid || !vis(u.x, u.w)) continue; const Y = (u.f - 1) * FH + 28;
     if (u.t === 'home') { if (!u.h || u.aki || u.rest || Y < y0 || Y - 24 > y1) continue; ie = 1; const S = root.HOME.style(u), A = (id, a, q, w, h, p) => add(id, u.x + (S.m ? HW() - a - w : a), Y - q, w, h, p);
       u.h.z.forEach((z, i) => { const a = S.zx[i], w = z[1], t = z[0]; if (t === 'door') A('genkan', a + 2, 6, w - 4, 17); else if (t === 'futon') A('futon', a + 2, 15, w - 5, 8); else if (t === 'bath') A('ofuro', a + 12, 11, w - 18, 9); else if (t === 'kotatsu' || t === 'tatami') { if (y < 2006) A('tv', a + w - 13, 2, 12, 20, 2); if (y < 1998) A('denwa', a + w - 24, 10, 7, 13, 2); const v = (S.v + i * 5) % 3; if (v === 0) A('shoji', a + 4, 2, 16, 13); if (v === 2) A('tokonoma', a + 4, 2, 15, 14); } });
+      { const Z = root.SUZU, i = Z.kuu(u, y), j = Z.natsu(G) ? Z.sen(u) : -1; if (i >= 0) A('eakon', S.zx[i] + Z.kx(u.h.z[i], y), 0, 12, 5, 2); if (j >= 0) A('senpuki', S.zx[j] + Z.fx(u.h), 9, 8, 14, 3); }
+      if (y > 1986 && y < 2000 && (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) && u.folk.some(p => p.in === u && root.TEMO.bell(p, y))) A('pokeberu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 15, 12, 9, 5, 4);
       if (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) A('kotatsu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 3, 15, 22, 8, 2); ie = 0; continue; }
     /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h); continue; }
     if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); add('gyunyu', u.x + 50, 21, 13, 16); } continue; }
@@ -295,6 +312,14 @@ function list(G, x0, x1, y0, y1) {
   for (const id in G.st) { const s = G.st[id]; if (!s.open || !vis(s.x - 100, s.x1 - s.x + 200)) continue; { const E = root.EKI.Y; if (y < E.smoke) for (const x of [159, 329]) add('haizara', s.x + x, G.ply + 11, 6, 11, 2); if (y >= E.flap && y < E.led) for (const x of [62, s.x1 - s.x - 106]) add('patapata', s.x + x, G.ply + 58, 44, 13, 2); }
     if (root.ROSEN.dy(G)) { const x = s.x + (s.stair[0] > s.x ? s.x1 - s.x + 2 : -88); add('dengonban', x + 3, 28, 19, 15, 2); add('kaisatsu', x + 28, 28, 30, 26, 2); add('kiosk', s.x + 60, G.ply + 28, 34, 26); continue; }
     const kg = s.naka ? s.stair[1] > s.stair[0] ? 2 : 4 : -1, dg = kg === 2 ? 4 : 2, E = root.EKI.Y; for (let g = 1; g * 58 < s.x1 - s.x; g++) { const x = s.x + g * 58; if (g === kg) continue; if (g === 1 || g === 5) add('kaisatsu', x + 13, 26, 36, 24, 2); else if (g === 3) { if (y < 2010) add('kiosk', x + 10, 31, 42, 28); } else if (g > 6) { if (y < 2008) add('soba', x, 34, 38, 26); } else if (y < E.den && g === dg) add('dengonban', x + 26, 29, 27, 20, 2); else if (g < 6 || y < E.ev) add('jihanki', x + 32, 20, 11, 18); } }
+  // 立って待つ人の手もと。ポケベル、携帯電話、スマホ
+  if (y > 1986) for (const p of G.people) { if (p.gone || p.x < x0 || p.x > x1 || p.y + 16 < y0 || p.y > y1) continue; const t = root.TEMO.tomaru(G, p), a = p.x + (p.dir > 0 ? 0 : -9), Y = p.y + 18 - (p.kid ? 4 : 0); if (t === 'be') add('pokeberu', a, Y, 9, 8, 3); else if (t === 'ke') add('keitai', a, Y, 9, 8, 2); else if (t === 'su') add('sumaho', a, Y, 9, 8); }
+  if (RD && y > 1986) for (const t of G.trains) { if (!t || !t.on || !(t.door > 0) || !vis(t.x - 40, 900)) continue; for (const p of t.pax) { const q = RD().where(p); if (!q || q[0] < x0 || q[0] > x1) continue; const k = root.TEMO.ima(G, p); if (k === 'be') add('pokeberu', q[0] - 5, q[1] + 17, 10, 8, 2); else if (k === 'ke') add('keitai', q[0] - 5, q[1] + 17, 10, 8); else if (k === 'su') add('sumaho', q[0] - 5, q[1] + 17, 10, 8); } }
+  // 止まっている車。家の車、駅前の駐車場、ホテルの前のタクシー、信号待ち。走っている車は、押したときだけ
+  if (G.D && G.D.lots && !G.weekend()) for (const l of G.D.lots) if (!l.b.gone) add('kuruma', l.x + 11, 19, 30, 17);
+  if (o && y >= 1987 && y < 2005) for (const i of root.ERA.tomeru(G)) add('kuruma', o.eki.x + 10 + i * 32, 18, 30, 17);
+  { const H = G.HO; if (H && !H.ma.gone && !H.b.gone && m > 400 && m < 1430 && !/^(shiki|hiro|shin)$/.test(H.m)) add('taxi', H.ma.x + 128, 23, 34, 18, 2); }
+  if (RD && y0 < 8) for (const c of RD().road.cars) if (!c.hid && (c.k === 'car' || c.k === 'taxi') && (all || c.v < 1)) add(c.k === 'taxi' ? 'taxi' : 'kuruma', c.x, c.d > 0 ? 7 : -2, 30, 17, c.k === 'taxi' ? 2 : 1);
   // 公園の箱ブランコ
   if (G.MC && y < root.MACHI.Y.hako) add('hako', G.MC.koen.x + 39, 36, 38, 34, 2);
   // 神社
@@ -314,11 +339,11 @@ function list(G, x0, x1, y0, y1) {
   const ob = n - D(8, 13); if ((ob === 0 || ob === 3) && m > 1095 && m < 1180) for (const b of G.blds) if (!b.gone && (b.kind === 'villa' || b.kind === 'house' && b.id % 2 || b.kind === 'koya')) add('mukaebi', b.x + b.wpx - 20, 12, 13, 12, 3);
   return out; }
 // 押した所にある物。小さい物も、指の太さ(r)まで広げてみる。いちばん近い物を返す
-function at(G, x, y, r0) { let b = null, d = 1e9; for (const e of list(G, x - 90, x + 90, y - 70, y + 70)) { if (PL.has(e[0])) continue; const r = e[6] ? 5 : r0; const dx = Math.max(e[1] - x, 0, x - e[1] - e[3]), dy = Math.max(e[2] - e[4] - y, 0, y - e[2]); if (dx > Math.max(0, r - e[3] / 2) || dy > Math.max(0, r - e[4] / 2)) continue; const q = Math.hypot(e[1] + e[3] / 2 - x, e[2] - e[4] / 2 - y); if (q < d) { d = q; b = e; } } return b; }
+function at(G, x, y, r0) { let b = null, d = 1e9; for (const e of list(G, x - 90, x + 90, y - 70, y + 70, 1)) { if (PL.has(e[0])) continue; const r = e[6] ? 5 : r0; const dx = Math.max(e[1] - x, 0, x - e[1] - e[3]), dy = Math.max(e[2] - e[4] - y, 0, y - e[2]); if (dx > Math.max(0, r - e[3] / 2) || dy > Math.max(0, r - e[4] / 2)) continue; const q = Math.hypot(e[1] + e[3] / 2 - x, e[2] - e[4] / 2 - y); if (q < d) { d = q; b = e; } } return b; }
 /* 店や部屋の説明は、押したときに show で出すので、物としては選ばない */ const PL = new Set(Object.values(PLACE).filter(k => !/^(kaisatsu|kiosk)$/.test(k)));
 
 // ---------- 画面 ---------- 右上の「?」、街の上の印、上に出る説明の札。追いかけている人や時間には、さわらない
-function make(X) { const T = root.TEXT; if (!T || !UIS[T.lang]) return null; const UI = Object.assign({}, UIS[T.lang]); UI.b = sq(UI.b); UI.none = sq(UI.none); UI.how = UI.how.map(sq); const { G, V, $, view, store, busy } = X, doc = root.document, el = (t, id, c) => { const e = doc.createElement(t); if (id) e.id = id; if (c) e.className = c; return e; };
+function make(X) { const T = root.TEXT; if (!T || !UIS[T.lang]) return null; const UI = Object.assign({}, UIS[T.lang]); UI.b = sq(UI.b); UI.none = sq(UI.none); UI.how = UI.how.map(sq); const { G, V, $, view, store, busy } = X; RD = () => V; const doc = root.document, el = (t, id, c) => { const e = doc.createElement(t); if (id) e.id = id; if (c) e.className = c; return e; };
   const b = el('button', 'nani-b'), i = el('i'), s = el('span'), box = el('div', 'nani'), card = el('div', 'nani-c'), h = el('b'), p = el('p'); i.textContent = '?'; s.textContent = UI.b; b.append(i, s); b.setAttribute('aria-label', UI.b); b.setAttribute('aria-pressed', 'false'); card.append(h, p); card.setAttribute('role', 'status'); card.hidden = true; box.hidden = true; doc.body.append(box, card, b); if (store.get().nani) b.className = 'sm'; T.TABLE[T.lang].how.splice(3, 0, UI.how);
   let on = false, first = false, tm = 0, raf = 0, marks = [], cur = null, last = 0;
   const close = () => { if (card.hidden && !cur) return; card.hidden = true; clearTimeout(tm); if (cur) { cur = null; mark(); } }, open = (id, sy, keep) => { const q = text(id, yr(G)); if (!q) return false; h.textContent = q[0]; p.textContent = q[1]; card.hidden = false; /* 押した物が札にかくれるときは、物の下に出す */ const r = card.getBoundingClientRect(); card.style.top = ''; if (sy != null && sy < r.bottom + 22) card.style.top = Math.round(sy + 26) + 'px'; clearTimeout(tm); if (!keep) tm = setTimeout(close, 6000 + q[1].length * 70); return true; };
