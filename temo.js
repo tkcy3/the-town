@@ -29,7 +29,12 @@ function draw(h, p, x, y, d, sit, k) { const { box, nf, tint } = h, kd = p.kid ?
   else if (k === 'ma') { b(4, 2, 4, 4, C(['#f0c840', '#e86a5a', '#5ab0d8', '#f08ab0'][p.id & 3])); b(5, 1, 2, 2, C('#ffffff')); } }
 /* 引いた画面では、手もとの小さな光だけ */ const chiisai = (h, p, x, y, d, k) => { if (k === 'su') h.box(d > 0 ? x + 2 : x - 4, y + 12 - (p.kid ? 4 : 0), 2, 2, C('#c4ecff')); else if (k === 'si') h.box(d > 0 ? x + 2 : x - 6, y + 14, 4, 4, C('#e4e0d4')); };
 /* 家のソファやこたつで */ const ie = (G, p, a) => /^(tv|tea|read|movie|snack|rest)$/.test(a) && (G.year || 2026) > 2010 && (p.id * 3 + (G.min / 11 | 0)) % 5 < 3 && mono(G, p) === 'su';
-const say = (p, G, t) => { const k = p.st !== 1 && p.st !== 2 || p.act === 'hiru' ? ima(G, p) : p.st === 2 && !p.hold ? ima(G, p) : ''; return k ? t('temo.' + k) : ''; };
+const say = (p, G, t) => { const k = p.st !== 1 && p.st !== 2 || p.act === 'hiru' ? ima(G, p) : p.st === 2 && !p.hold ? ima(G, p) : ''; return k ? t('temo.' + k) : p.st > 1 && oto(G, p) ? t('temo.oto') : ''; };
+/* 耳で音楽を聴いている人。1 頭にかけるヘッドホン 2 コードのあるイヤホン 3 コードのないイヤホン。持ち歩けるカセットの機械は1979年7月から。聴く人の割合と、形が変わる年は作りもの(コードのない形は、2020年12月に売れたイヤホンの25.8%。BCN調べ) */
+const OT = [[1979, 0], [1981, .06], [1985, .16], [1995, .22], [2005, .27], [2015, .36], [2026, .46]], WL = [[2016, 0], [2018, .12], [2021, .5], [2026, .85]];
+function oto(G, p) { const y = G.year || 2026; if (y < 1980 || !h1 || !p.age || p.age < 13 || p.age > 59 || p.kid || p.kind === 'hai' || p.kind === 'reg' || p.gt > 0 || p.tug || p.cha || p.hare || p.dg) return 0; const s = p.st; if (!(s === 7 || s === 6 || s === 2 || s === 11 || s === 12 || s === 13 || s === 16 || s === 17)) return 0;
+  if (p._otD !== G.day || p._otY !== y) { p._otD = G.day; p._otY = y; p._ot2 = h1(p.id * 13 + 7, 901) < li(OT, y) * (p.age < 40 ? 1 : .4) && h1(p.id * 3 + 1, G.day + 77) < .75 ? y < 1989 && h1(p.id, 902) < (y < 1986 ? 1 : .5) ? 1 : h1(p.id, 903) < li(WL, y) ? 3 : 2 : 0; } return p._ot2; }
+/* 耳のところ。y は絵の足もと、sit はすわった形の番号 */ function mimi(h, p, x, y, d, sit, k) { const Y = y + (sit ? 12 : 16), o = sit === 8 ? 1 : 0, b = (a, q, w, hh, c) => h.box(d > 0 ? x + a + o : x - a - o - w, Y + q, w, hh, C(c)); if (k === 1) { b(-1, 3, 2, 1, '#c8ccd4'); b(-2, 2, 1, 1, '#c8ccd4'); b(-2, 1, 2, 2, ['#e8703a', '#3a4a6a', '#d84a5a'][p.id % 3]); } else if (k === 2) { const c = (p._otY || 0) < 2002 ? '#c4c8d0' : '#ffffff'; b(-1, 0, 1, 1, c); b(-1, -1, 1, 3, c); } else b(-1, 1, 1, 2, '#ffffff'); }
 /* いま、その場に立って見ている人。印をつけるのに使う */ const tomaru = (G, p) => p.st === 6 || p.st === 11 || p.st === 12 || p.st === 13 || p.st === 16 ? ima(G, p) : '';
-root.TEMO = { tomaru, bell, mono, ima, pose, draw, chiisai, ie, say, init: h => { h1 = h; } };
+root.TEMO = { oto, mimi, tomaru, bell, mono, ima, pose, draw, chiisai, ie, say, init: h => { h1 = h; } };
 })(typeof window !== 'undefined' ? window : globalThis);
