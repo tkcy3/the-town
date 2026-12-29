@@ -1,5 +1,5 @@
-// 英語版だけの「What’s this?」。日本の暮らしの物、場所、行事に、1〜2文の説明をつける。日本語版では何もしない
-// 言葉は NOTES。[ローマ字の名前, 説明]。年で変わる説明は {はじまる年: 文}。実在の地名、店名、商品名は書かない。確かめは tools/i18n.js
+// 「これ、なに？」(英語版は What’s this?)。昔からの暮らしの物、場所、行事に、1〜3文の説明をつける。ボタン、印、札、出る物は、日本語版と英語版でまったく同じ。ちがうのは文だけ
+// 言葉は NOTES(英語)と JA(日本語)。[名前, 説明]。年で変わるものは {はじまる年: 文}。実在の地名、店名、商品名は書かない。確かめは tools/i18n.js
 (function (root) {
 'use strict';
 const NOTES = {
@@ -10,12 +10,15 @@ const NOTES = {
   tokonoma: ['Tokonoma', 'An alcove kept for a hanging scroll and flowers. The seat closest to it is the place of honor.'],
   genkan: ['Genkan', 'The entrance, where shoes come off. “Tadaima,” I’m home, says the one coming in. “Okaeri,” welcome back, says the one inside.'],
   ofuro: ['Ofuro', 'The bath at home. You wash and rinse first, then soak, so the whole family can share the same hot water.'],
+  tv: ['Terebi', { 1975: 'The family television, a deep wooden box on legs. To change the channel you get up and turn a dial, so the youngest usually gets the job.', 1986: 'The family television, still a deep and heavy box. The picture is made inside a big glass tube.' }],
+  denwa: [{ 1975: 'Kuro-denwa', 1986: 'Push-phone' }, { 1975: 'The black family telephone. Put a finger in the dial and turn it once for each digit. Until 1985 a home’s first telephone was rented, not bought.', 1986: 'Buttons instead of a dial, but still one telephone, on one cord, for the whole family. Everybody hears when a friend calls.' }],
   hina: ['Hina dolls', 'Dolls in old court dress, set out before March 3 with a wish for daughters to grow up healthy and happy.'],
   koinobori: ['Koinobori', 'Carp streamers for Children’s Day, May 5. In an old legend a carp swims up a mighty river and becomes a dragon. Families hope for children just as strong.'],
   tanabata: ['Tanabata', 'Two stars, parted by the Milky Way, meet once a year on July 7. People write wishes on strips of paper and hang them on bamboo.'],
   mukaebi: ['Mukaebi', 'A small fire by the door, lit at Obon to show the family’s ancestors the way home. A few days later, another one sees them off.'],
   // ---------- 通り ----------
   shotengai: ['Shotengai', 'A street of small family shops, many with the family living upstairs. The arch reads “Hidamari Shopping Street.” Hidamari is a sunny spot.'],
+  antenna: ['Antena', 'A television antenna, shaped a little like a fish bone. It has to point the right way, or the picture goes fuzzy.'],
   postbox: ['Maru-posuto', 'The round red mailbox. New ones have been square since 1970, but some of these are still repainted, loved and in use.'],
   akadenwa: ['Aka-denwa', 'A red public telephone, looked after by the shop. Ten yen buys three minutes in town, so people come with a stack of coins.'],
   midori: ['Phone booth', 'Green telephones take a prepaid card as well as coins, so nobody has to keep feeding in ten-yen pieces.'],
@@ -24,7 +27,11 @@ const NOTES = {
   akichi: ['Akichi', 'An empty lot with a pile of concrete pipes. Until something is built here, it belongs to the children.'],
   koban: ['Koban', 'A small neighborhood police post. People stop by to ask the way, or to hand in something they found.'],
   dote: ['Dote', 'A grassy riverbank. It keeps the river in its place, and gives the town somewhere to walk, picnic and watch the sun go down.'],
+  tokoya: ['Tokoya', 'The barbershop. As in many countries, the red, white and blue stripes tell you where to find one.'],
   dagashi: ['Dagashi-ya', 'A shop of tiny sweets and toys at prices a child can pay. Choosing takes far longer than eating.'],
+  record: ['Record-ya', 'The record shop. People come to look through the sleeves, one by one, and go home with a song.'],
+  video: ['Rental video', 'Movies on tape, borrowed for a night or two. Good manners means winding the tape back to the beginning before you return it.'],
+  hako: ['Hako-buranko', 'A box swing. Children sit face to face and rock together. It was heavy and people got hurt, so in the 2000s most parks took theirs away.'],
   wagashi: ['Wagashi', 'Sweets of rice, sugar and bean paste, shaped to match the season. They go well with green tea.'],
   tofu: ['Tofu-ya', 'A shop that makes its own tofu, fresh each day. Customers bring a bowl from home to carry it back in.'],
   sozai: ['Sozai', 'Ready-made side dishes, sold by weight or by the piece. On a busy evening, dinner is half done here.'],
@@ -54,10 +61,13 @@ const NOTES = {
   // ---------- 駅 ----------
   dengonban: ['Dengonban', 'The station message board. Before mobile phones, you chalked “Gone ahead, see you there” and trusted your friend to look.'],
   kaisatsu: ['Kaisatsu', { 1975: 'The ticket gate. The station staff clip every ticket by hand, one passenger after another.', 1992: 'The ticket gate. A paper ticket goes in here and pops up at the far end, ready for you to take.', 2001: 'The ticket gate. Touch your card to the light and keep walking. Paper tickets still work too.' }],
+  haizara: ['Platform ashtray', 'Smoking on the platform was ordinary while you waited. From around 2003, stations began to take the ashtrays away.'],
+  patapata: ['Pata-pata', 'The departure board. Little flaps flip over with a clatter, and everybody looks up. “Pata-pata” is the sound they make.'],
   // ---------- 銭湯 ----------
   sento: ['Sento', 'The neighborhood public bath. Everybody washes first, sitting on a low stool, then sinks into the big hot tub together.'],
   noren: ['Noren', 'The cloth in the doorway says “yu,” hot water. It’s hung out when the bath opens.'],
   bandai: ['Bandai', 'The raised seat by the entrance. From here the owner takes the money, sells soap, and keeps a quiet eye on everyone.'],
+  gyunyu: ['Milk after the bath', 'Cold milk in glass bottles. Many people say it never tastes better than right after a long, hot bath.'],
   mural: ['Penki-e', 'A mountain view painted across the bathhouse wall, so you can soak as if you were outdoors.'],
   entotsu: ['Entotsu', 'The bathhouse chimney. It rises above the roofs, so everyone can see where the bath is.'],
   // ---------- 神社と寺 ----------
@@ -109,17 +119,136 @@ const NOTES = {
   nabe: ['Nabe', 'One pot in the middle, and everybody eats from it. At the end, noodles or rice go into what’s left of the broth.'],
   shime: ['Shime', 'The bowl that closes the night. After drinks, quite a few people find room for ramen.'],
 };
+// 日本語版の説明。昔の暮らしを知らない今の子に向けて、書き下ろしたもの(英語の訳ではない)。番号と、出る物は英語とまったく同じ
+const JA = {
+  // ---------- 家の中 ----------
+  kotatsu: ['こたつ', '電気こたつの光は、はじめ白かった。「本当にあたたまるの？」と言われ、赤い光にしたら大人気になった。'],
+  futon: ['ふとん', '夜だけしいて、朝はたたんで押し入れへ。だから同じ部屋が、昼は居間、夜は寝る部屋になる。'],
+  shoji: ['しょうじ', '木のわくに和紙をはった戸。昼の光を、やわらかくして部屋に入れる。やぶれたら、紙だけをはりかえる。'],
+  tokonoma: ['床の間（とこのま）', 'かけ軸や花をかざる場所。ここにいちばん近い席が「上座（かみざ）」で、大事なお客さんにすすめる。'],
+  genkan: ['玄関', 'もとは、禅（ぜん）のお寺の入口をさす言葉。武士の家に広まり、ふつうの家にもできたのは、明治からあと。'],
+  ofuro: ['お風呂', '先に体を洗ってから、湯ぶねに入る。だから、家族みんなが、同じお湯で順番にあたたまれる。'],
+  tv: [{ 1975: 'ブラウン管テレビ', 1986: '箱のようなテレビ' }, { 1975: '木の箱に、足がついている。番組をかえるときは、ここまで来てつまみを回す。だから「チャンネルを回す」という。', 1986: '中に大きなガラスの管が入っていて、それで絵をうつす。だから箱のように分厚くて、とても重い。' }],
+  denwa: [{ 1975: '黒電話', 1986: 'プッシュホン' }, { 1975: '穴に指を入れて、番号の数だけ回す。電話機は借りるもので、好きな電話を自分で買えるようになったのは1985年から。', 1986: '回すかわりに、ボタンを押す電話。家に一台で、線もつながっているので、友だちとの話は家族に聞こえてしまう。' }],
+  hina: ['ひな人形', 'もとは、人形に悪いことをうつして川へ流す行事だった。人形がりっぱになり、家にかざるように変わった。'],
+  koinobori: ['こいのぼり', '滝をのぼったコイが竜になった、という中国の古い話から。子どもがたくましく育つように、と願ってあげる。'],
+  tanabata: ['七夕', '天の川をはさんだ二つの星が、年に一度だけ会える日。願いごとを短冊（たんざく）に書いて、笹（ささ）にかざる。'],
+  mukaebi: ['迎え火', 'お盆に帰ってくるご先祖さまが、道に迷わないようにたく小さな火。数日後、こんどは「送り火」で見送る。'],
+  // ---------- 通り ----------
+  shotengai: ['商店街', '魚は魚屋、肉は肉屋、本は本屋。一軒ずつ回って買いものをする。店の二階に、その家の人が住んでいることも多い。'],
+  antenna: ['屋根のアンテナ', 'テレビの電波を受けとる、魚の骨のような形。電波の来るほうへ向けて立てる。向きがずれると、画面が乱れた。'],
+  postbox: ['丸いポスト', 'ポストは、はじめ黒かった。夜に見えにくいので、目立つ赤になったという。新しいポストが四角くなったのは1970年から。'],
+  akadenwa: ['赤電話', 'お店の前の公衆電話。近くなら、10円で3分話せる。長く話したい人は、10円玉をたくさん用意した。'],
+  midori: ['電話ボックス', '緑の電話は、10円玉のほかに「テレホンカード」でもかけられる。スマホのないころ、外からの連絡はここから。'],
+  jihanki: ['自動販売機', { 1975: 'お金を入れると、飲みものが出てくる機械。お店が閉まったあとでも買えるのが、うれしいところ。', 1977: '一台で、あたたかい缶も冷たい缶も買える。この機械が世に出たのは1976年。冬の帰り道の、小さな楽しみになった。' }],
+  fumikiri: ['踏切（ふみきり）', '線路と道が交わる所。電車が多いと、なかなか開かない。線路を高い所に上げれば、いらなくなる。'],
+  akichi: ['空き地と土管（どかん）', '土管は、下水道などの工事に使うもの。空き地に置いてあるあいだ、子どもたちの遊び場になった。'],
+  koban: ['交番', '名前は、警察官が「交代で番をする」ことから。はじまりは1874年。そのころは建物がなく、道に立っていた。'],
+  dote: ['土手（どて）', '川の水があふれないように、土を高くもり上げた所。見晴らしがいいので、散歩や夕すずみの場所にもなる。'],
+  tokoya: ['床屋さん', '赤と白と青のしま模様は、床屋さんの目印。昔のヨーロッパで、床屋さんがけがや病気の手当てもしていた名残といわれる。'],
+  dagashi: ['だがし屋さん', '子どもが、10円玉をにぎって行く店。くじつきのおかしは、当たるとうれしい。迷う時間も、楽しみのうち。'],
+  record: ['レコード屋さん', '黒い円盤（えんばん）のみぞを、針でなぞると音が出る。裏の曲を聞くときは、手でひっくり返す。'],
+  video: ['レンタルビデオ', '見たい映画を、テープで借りてくる店。見終わったら、最初まで巻きもどしてから返すのが、思いやりだった。'],
+  hako: ['箱ブランコ', '向かい合って乗る、箱の形のブランコ。重くて、はさまれるけがが続いた。2000年代に、多くの公園からなくなった。'],
+  wagashi: ['和菓子屋さん', '米や小麦、あんこで、季節の花や葉の形を作る。食べる前に、まず見て楽しむおかし。'],
+  tofu: ['豆腐屋さん', 'その日に作った豆腐を、水に入れて売る。パックに入っていないので、鍋やボウルを家から持って買いに行った。'],
+  sozai: ['おそうざい屋さん', 'コロッケや煮物を、ほしい分だけ買える。いそがしい日は、夕ごはんの半分が、ここでできあがる。'],
+  ocha: ['お茶屋さん', 'お茶の葉を売る店。ペットボトルのお茶が出る前、お茶は家で、急須（きゅうす）でいれて飲むものだった。'],
+  // ---------- 食べる、飲む ----------
+  teishoku: ['定食', 'ごはん、みそしる、おかず、つけもの。おぼんの上に、一食分がそろっている。毎日食べても、あきない味。'],
+  udon: ['うどん', '小麦粉で作る、太くてやわらかいめん。つゆは、東の地方では色が濃く、西の地方ではうすい所が多い。'],
+  yakitori: ['焼きとり', '小さく切ったとり肉を、くしにさして焼く。一本ずつ、食べたいだけたのむ。味は「塩」か「たれ」。'],
+  tonkatsu: ['とんかつ', '明治のころに入ってきた西洋料理「カツレツ」が、ごはんに合う味に変わったもの。「とん」は、ぶた肉のこと。'],
+  curry: ['カレーライス', 'インドの料理が、イギリスを通って日本に伝わった。明治のはじめには、もう作り方の本が出ている。'],
+  chuka: ['町中華', '中国の料理を、日本の人の好みに合わせて出す、近所の店。ラーメン、チャーハン、焼きたてのギョーザ。'],
+  gyoza: ['ギョーザ', '中国では、ゆでて食べることが多い。日本では、戦争のあと、中国から帰ってきた人たちが広めた。'],
+  gyudon: ['牛丼', '牛肉を食べることが広まったのは、明治から。はやりの牛鍋（ぎゅうなべ）を、ごはんにかけたのが始まりといわれる。'],
+  ramen: ['ラーメン', '昔は「中華そば」とよばれていた。「ラーメン」の名が広まったのは、即席めんが大ヒットしてからといわれる。'],
+  sushi: ['おすし', '江戸時代のにぎりずしは、道ばたの屋台で、ぱっと食べるものだった。今でいう、ファストフード。'],
+  oden: ['おでん', 'もとは、串にさして焼いた豆腐の「田楽（でんがく）」。「楽」をとって「お」をつけ、「おでん」。煮るようになったのは、あとから。'],
+  yakiniku: ['焼肉屋さん', '昔は、服にけむりのにおいがつく店だった。けむりを吸いこむ機械ができて、家族でも行きやすくなった。'],
+  soba: ['立ち食いそば', 'いすはない。電車を待つ短い時間に、立ったまま食べて出発する。いそぐ人のための、駅のごはん。'],
+  izakaya: ['居酒屋', 'お酒と料理をいっしょに出す店が広まったのは、江戸時代の後半。ひとりで働きに来た人が、外で食べる場所だった。'],
+  snack: ['スナック', 'おかしではなく、小さな飲み屋さん。お店の人を「ママ」とよぶ。カラオケは、はじめ、こういう店の楽しみだった。'],
+  karaoke: ['カラオケ', '「からっぽ」と「オーケストラ」を合わせた言葉。部屋を借りて歌う形が広まったのは、1980年代の半ばから。'],
+  kissaten: ['喫茶店（きっさてん）', '「喫茶」は、お茶を飲むという意味。コーヒー一杯で本を読んだり、人を待ったり。ゆっくりするための店。'],
+  manga: ['まんが喫茶', '時間でお金をはらって、本棚のまんがを読む店。スマホで読めるようになる前は、何冊もかかえて席へ運んだ。'],
+  famiresu: ['ファミレス', '小さい子からお年寄りまで、好きなものを選べる店。日本では1970年に始まった。ドリンクバーができたのは1992年。'],
+  konbini: ['コンビニ', '「便利」という意味の英語から。日本に広まりはじめたのは1970年代。夜中も開いている店は、とても新しかった。'],
+  kiosk: ['駅の売店', 'せまい店に、何百種類もの品もの。店の人はねだんを覚えていて、おつりを用意して待っていることもあった。'],
+  // ---------- 駅 ----------
+  dengonban: ['伝言板', 'スマホのないころ、待ち合わせで会えないと「先に行く」とチョークで書いた。読んでもらえるかは、運しだい。'],
+  kaisatsu: ['改札', { 1975: '駅員さんが、切符を一枚ずつ、はさみで切る。切りあとの形は駅ごとに決まっていて、ずるを防ぐのに役立った。', 1992: '切符を入れると、先のほうから出てくる。駅員さんがはさみでしていた仕事を、機械がするようになった。', 2001: 'カードをさわるだけで通れる。それまでは、毎回、切符や定期券を機械に通していた。' }],
+  haizara: ['ホームの灰皿', '駅のホームで、たばこを吸えた時代。けむりを吸わされる人を守る法律ができて、2003年ごろから、なくなっていった。'],
+  patapata: ['パタパタの案内板', '文字の書かれた板がめくれて、次の電車を知らせる。「パタパタ」という音で、みんなが顔を上げた。'],
+  // ---------- 銭湯 ----------
+  sento: ['銭湯（せんとう）', 'みんなで入る、街のお風呂。いちばん多かったのは1968年で、全国に1万8千軒あった。家にお風呂が広まって、へっていった。'],
+  noren: ['のれん', '「ゆ」は、お湯のこと。外に出ていれば「開いています」、しまってあれば「おしまい」の合図になる。'],
+  bandai: ['番台', 'お金を受けとり、せっけんも売る席。高いのは、具合の悪い人がいないか、中を見わたすためでもある。'],
+  gyunyu: ['湯上がりの牛乳', 'お風呂屋さんに牛乳の冷蔵ケースが入ったのは、昭和30年代（1955年から）。「風呂上がりに、びんの牛乳」は、そこから。'],
+  mural: ['壁の絵', '始まりは1912年といわれる。「子どもたちが喜んで入るように」と、お風呂屋さんが絵かきさんにたのんだ。'],
+  entotsu: ['えんとつ', 'お湯をわかすけむりを、屋根より高い所へ出す。遠くからでも、お風呂屋さんの場所がすぐに分かった。'],
+  // ---------- 神社と寺 ----------
+  jinja: ['神社', 'その土地の神さまをまつる場所。初もうで、七五三、夏祭り。街の人が、一年に何度も集まる。'],
+  torii: ['鳥居（とりい）', 'ここから先は神さまの場所、というしるしの門。通る前に、軽くおじぎをする人が多い。'],
+  komainu: ['狛犬（こまいぬ）', '口を開けたほうが「あ」、閉じたほうが「うん」。息がぴったり合うことを「あうんの呼吸」という。'],
+  saisen: ['おまいり', 'おさい銭を入れて、二回おじぎ、二回手をたたいて願いごと、もう一回おじぎ。多くの神社で、このやり方。'],
+  shimenawa: ['しめなわ', 'わらのつなに、白い紙をたらしたもの。古い大きな木など、大切にまつる物のしるし。'],
+  otera: ['お寺', '仏さまをまつる場所。鳥居があれば神社、お墓や大きな鐘があれば、たいていはお寺。'],
+  jizo: ['おじぞうさん', '子どもや旅人を守ってくれるといわれる。赤いよだれかけは、おまいりの人が、願いをこめてかけたもの。'],
+  bonsho: ['お寺の鐘', '大みそかの夜につくのが「除夜の鐘」。日本中に広まったのは、ラジオで流れるようになった昭和のはじめから。'],
+  ohaka: ['お墓まいり', '春と秋のお彼岸（ひがん）と、お盆に行く人が多い。墓石を洗って、花とお線香をそなえる。'],
+  // ---------- 行事 ----------
+  hatsumode: ['初もうで', '大昔からの決まりに見えて、今の形が広まったのは明治から。鉄道会社が、おまいりのお客さんを集めようとしたのも大きい。'],
+  kadomatsu: ['門松（かどまつ）', 'お正月の神さまをむかえるためのかざり。松は、冬でも緑の葉が落ちない木。'],
+  osechi: ['おせち料理', '一つずつに願いがある。黒豆は「まめに働けるように」。数の子は、卵がたくさんあるので「子どもにめぐまれるように」。'],
+  tako: ['たこあげ', '昔からの、お正月の遊び。風と、広い場所がいる。電線の多い街では、場所さがしがいちばんむずかしい。'],
+  dondo: ['どんど焼き', 'お正月のかざりを集めて燃やす行事。この火で焼いたもちを食べると、一年元気でいられるといわれる。'],
+  seijin: ['成人式', '二十歳になる人を祝う式。2022年から、法律では18歳でおとなになった。それでも、式は二十歳でする街が多い。'],
+  setsubun: ['節分（せつぶん）', '「季節を分ける」という意味で、昔のこよみの、春が始まる前の日。豆をまいて、悪いものを追いはらう。'],
+  valentine: ['バレンタイン', '女の人がチョコをおくるのは、日本で育った習慣。男の人が花をおくる国も、たくさんある。'],
+  whiteday: ['ホワイトデー', 'チョコのお返しをする日。これは、日本で生まれた。だから、知らない国の人も多い。'],
+  hanami: ['お花見', '桜がいちばんきれいなのは、ほんの数日。だから、街じゅうの人が、同じ日に集まってくる。'],
+  kohaku: ['紅白の幕', '赤と白がならぶのは、おめでたいしるし。卒業式や入学式など、お祝いの日にはる。'],
+  gakunen: ['4月はじまり', '学校が4月に始まるのは、1886年に、国のお金の区切りが4月になったのに合わせたから。桜の季節と重なった。'],
+  botan: ['第二ボタン', '卒業式の日、好きな人の制服の、上から二番目のボタンをもらう。心臓にいちばん近いから、といわれる。'],
+  randoseru: ['ランドセル', '名前は、オランダ語の「ランセル」から。長いあいだ、黒と赤がほとんどだった。いろいろな色が増えたのは2001年ごろから。'],
+  nyusha: ['入社式', '春に学校を出た人たちが、4月1日ごろ、いっせいに会社に入る。街に、新しいスーツの人が増える日。'],
+  matsuri: ['夏祭り', '神社のお祭り。ゆかたは、もとは、お風呂のときや、お風呂上がりに着るものだった。'],
+  yatai: ['屋台', 'お祭りの日だけあらわれる店。おこづかいを何に使うか、まずは、ひと回りしてから決める。'],
+  yagura: ['盆おどり', 'お盆に帰ってきたご先祖さまのための、おどりといわれる。前の人のまねをすれば、だれでも輪に入れる。'],
+  chochin: ['ちょうちん', '細い輪の骨に、紙をはった明かり。ぺたんとたためるので、しまうときに場所をとらない。'],
+  obon: ['お盆', 'ご先祖さまが、家に帰ってくるとされる数日。はなれて暮らす家族も帰ってきて、家がにぎやかになる。'],
+  keiro: ['敬老の日', 'お年寄りに「ありがとう」を伝える日。祝日になったのは1966年。2002年までは、毎年9月15日だった。'],
+  tsukimi: ['お月見', '秋の月をながめて、だんごとススキをかざる。月のもようを、日本では「もちをつくウサギ」に見立てる。'],
+  undokai: ['運動会', '日本で最初の運動会は、1874年に、海軍の学校で開かれたといわれる。すすめたのは、イギリスから来た人。'],
+  shichigosan: ['七五三', '昔は、三歳は髪をのばしはじめる、五歳ははかまをはく、七歳は大人と同じ帯をしめる、べつべつのお祝いだった。'],
+  xmas: ['クリスマス', '白いクリームに赤いいちごのケーキは、日本で育ったもの。冷蔵庫が広まった昭和30年ごろから、一気に増えた。'],
+  bonenkai: ['忘年会', '字のとおり、一年の苦労を忘れるための会。仕事の仲間と食べて、飲んで、新しい年をむかえる。'],
+  kagami: ['鏡開き', 'お酒のたるのふたを、木づちで割る。でも「割る」は縁起（えんぎ）が悪いので「開く」という。丸いふたを「鏡」とよぶ。'],
+  shinzen: ['神前式', '三つのさかずきで、お酒を三回ずつ飲む。神社での結婚式が広まりはじめたのは1900年ごろからで、意外と新しい。'],
+  chapel: ['チャペルの式', 'キリスト教の人でなくても、ここで式をあげる人は多い。2000年代には、神社の式よりずっと多くなった。'],
+  oosoji: ['大そうじ', 'もとは「すすはらい」といって、お正月の神さまをむかえるための準備だった。昔は12月13日にした。'],
+  // ---------- 毎日 ----------
+  taiso: ['ラジオ体操', '始まったのは1928年。今の「第一」になったのは1951年。おじいさんやおばあさんも、同じ体操をしていた。'],
+  kyushoku: ['給食', '戦争のあと、給食の主食はパンだった。ごはんが正式に出るようになったのは、1976年から。'],
+  soji: ['学校のそうじ', 'ほうきとぞうきんで、自分たちの教室を、自分たちできれいにする。外国の人には、めずらしがられることが多い。'],
+  bento: ['お弁当', '朝作って、昼に食べる。だから、さめてもおいしいおかずが選ばれる。ふたを開けるときが、いちばんの楽しみ。'],
+  nabe: ['鍋', '一つの鍋を、みんなでかこむ。具を食べ終わったら、味のしみたしるに、ごはんやめんを入れて最後まで食べる。'],
+  shime: ['しめのラーメン', 'お酒を飲んだ帰りに、最後に食べる一杯。「これで、おしまい」にするので「しめ」という。'],
+};
 // 場所の札に出す説明。部屋の種類と番号、なければ種類だけ
-const PLACE = { mise3: 'dagashi', mise7: 'tofu', mise15: 'gyoza', mise16: 'chuka', mise18: 'wagashi', mise21: 'gyudon', shop17: 'sozai', shop18: 'ocha', food1: 'udon', food2: 'yakitori', food3: 'curry', food5: 'chuka', food6: 'tonkatsu', food8: 'teishoku', ramen0: 'ramen', ramen1: 'sushi', izak4: 'oden', izak5: 'yakiniku', izak: 'izakaya', bar2: 'snack', kara: 'karaoke', cafe0: 'kissaten', cafe3: 'manga', rest2: 'famiresu', conv: 'konbini', koban: 'koban', dote: 'dote', sento: 'sento', jinja: 'jinja', otera: 'otera', ekai: 'kaisatsu', ebai: 'kiosk', chapel: 'chapel' };
+const PLACE = { mise3: 'dagashi', mise4: 'tokoya', mise8: 'record', mise9: 'video', mise7: 'tofu', mise15: 'gyoza', mise16: 'chuka', mise18: 'wagashi', mise21: 'gyudon', shop17: 'sozai', shop18: 'ocha', food1: 'udon', food2: 'yakitori', food3: 'curry', food5: 'chuka', food6: 'tonkatsu', food8: 'teishoku', ramen0: 'ramen', ramen1: 'sushi', izak4: 'oden', izak5: 'yakiniku', izak: 'izakaya', bar2: 'snack', kara: 'karaoke', cafe0: 'kissaten', cafe3: 'manga', rest2: 'famiresu', conv: 'konbini', koban: 'koban', dote: 'dote', sento: 'sento', jinja: 'jinja', otera: 'otera', ekai: 'kaisatsu', ebai: 'kiosk', chapel: 'chapel' };
 // 見つけた場面と、行事の札に出す説明
 const SCENE = { fam: 'kotatsu', bon: 'yagura', fes: 'matsuri', hatsu: 'hatsumode', kane: 'bonsho', tako: 'tako', dondo: 'dondo', mame: 'setsubun', shichi: 'shichigosan', moon: 'tsukimi', hanami: 'hanami', hanami2: 'hanami', kagami: 'kagami', valen: 'valentine', nyusha: 'nyusha', seijin: 'seijin', shinzen: 'shinzen', chapel: 'chapel', nyu: 'randoseru', csotsu: 'botan', sotsu: 'gakunen', dagashi: 'dagashi', sento: 'sento', asa: 'taiso', radio: 'taiso', kyu: 'kyushoku', toban: 'kyushoku', souji: 'soji', obento: 'bento', desk: 'bento', nabe: 'nabe', osechi: 'osechi', oso: 'oosoji', osoK: 'oosoji', izak: 'izakaya', nomi: 'izakaya', shime: 'shime', ramen: 'ramen', niku: 'yakiniku', kara: 'karaoke', konbini: 'konbini' };
 const EV = { hatsu: 'hatsumode', seijin: 'seijin', dondo: 'dondo', setsu: 'setsubun', valen: 'valentine', white: 'whiteday', hina: 'hina', hanami: 'hanami', sotsu: 'gakunen', ksotsu: 'gakunen', nyu: 'randoseru', cnyu: 'gakunen', knyu: 'gakunen', csotsu: 'botan', nyusha: 'nyusha', kodo: 'koinobori', tana: 'tanabata', natsu: 'matsuri', obon: 'obon', keiro: 'keiro', tsukimi: 'tsukimi', undo: 'undokai', shichi: 'shichigosan', xmas: 'xmas', bonen: 'bonenkai', joya: 'bonsho', shinzen: 'shinzen', chapel: 'chapel' };
 // 画面のボタンと遊び方の言葉
-const UI = { b: 'What’s this?', off: 'Hide the marks', none: 'Nothing to explain right here. Try a street, a home or the shrine.', how: ['What’s this?', 'Tap the “?” at the top right and small marks appear on things you may not know. Tap a mark to read about it. Tapping the thing itself works too'] };
+const UIS = { en: { b: 'What’s this?', off: 'Hide the marks', none: 'Nothing to explain right here. Try a street, a home or the shrine.', how: ['What’s this?', 'Tap the “?” at the top right and small marks appear on things you may not know. Tap a mark to read about it. Tapping the thing itself works too'] },
+  ja: { b: 'これ、なに？', off: '印を消す', none: 'ここには、説明のある物がない。通りや家、神社のほうを見てみよう。', how: ['これ、なに？', '右上の「？」を押すと、昔からの物や行事に小さな印が出る。印を押すと、短い説明が読める。物をそのまま押してもいい'] } };
 
 const yr = G => G.year || root.ERA.Y0, FH = 36, HW = () => root.HOME.HW;
-/* ゲームの字では「’」「“」が全角の幅になるので、出すときはまっすぐな記号に */ const sq = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); UI.b = sq(UI.b); UI.none = sq(UI.none); UI.how = UI.how.map(sq);
-const text = (id, y) => { const n = NOTES[id]; if (!n) return null; let s = n[1]; if (typeof s === 'object') { let b = ''; for (const k in s) if (+k <= y) b = s[k]; s = b; } return s ? [sq(n[0]), sq(s)] : null; };
+/* 英語は、ゲームの字だと「’」「“」が全角の幅になるので、出すときはまっすぐな記号に */ const ja = () => root.TEXT.lang === 'ja', sq = s => ja() ? s : s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'), toshi = (s, y) => { if (typeof s === 'string') return s; let b = ''; for (const k in s) if (+k <= y || !b) b = s[k]; return b; };
+const text = (id, y) => { const n = (ja() ? JA : NOTES)[id]; return n ? [sq(toshi(n[0], y)), sq(toshi(n[1], y))] : null; };
 const place = u => u && !u.units && (PLACE[u.t + u.v] || PLACE[u.t]) || '';
 // ---------- 街にある物 ---------- いま映っている範囲にある、説明のある物。[番号, 左, 上, 幅, 高さ, 大事さ]。上は地面からの高さで、絵を描くときの box と同じ
 function list(G, x0, x1, y0, y1) {
@@ -128,21 +257,25 @@ function list(G, x0, x1, y0, y1) {
   // 部屋と店
   for (const u of G.units) { const b = u.b; if (u.gone || b.gone || b.hid || !vis(u.x, u.w)) continue; const Y = (u.f - 1) * FH + 28;
     if (u.t === 'home') { if (!u.h || u.aki || u.rest || Y < y0 || Y - 24 > y1) continue; ie = 1; const S = root.HOME.style(u), A = (id, a, q, w, h, p) => add(id, u.x + (S.m ? HW() - a - w : a), Y - q, w, h, p);
-      u.h.z.forEach((z, i) => { const a = S.zx[i], w = z[1], t = z[0]; if (t === 'door') A('genkan', a + 2, 6, w - 4, 17); else if (t === 'futon') A('futon', a + 2, 15, w - 5, 8); else if (t === 'bath') A('ofuro', a + 12, 11, w - 18, 9); else if (t === 'kotatsu' || t === 'tatami') { const v = (S.v + i * 5) % 3; if (v === 0) A('shoji', a + 4, 2, 16, 13); if (v === 2) A('tokonoma', a + 4, 2, 15, 14); } });
+      u.h.z.forEach((z, i) => { const a = S.zx[i], w = z[1], t = z[0]; if (t === 'door') A('genkan', a + 2, 6, w - 4, 17); else if (t === 'futon') A('futon', a + 2, 15, w - 5, 8); else if (t === 'bath') A('ofuro', a + 12, 11, w - 18, 9); else if (t === 'kotatsu' || t === 'tatami') { if (y < 2006) A('tv', a + w - 13, 2, 12, 20, 2); if (y < 1998) A('denwa', a + w - 24, 10, 7, 13, 2); const v = (S.v + i * 5) % 3; if (v === 0) A('shoji', a + 4, 2, 16, 13); if (v === 2) A('tokonoma', a + 4, 2, 15, 14); } });
       if (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) A('kotatsu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 3, 15, 22, 8, 2); ie = 0; continue; }
-    if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); } continue; }
+    if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); add('gyunyu', u.x + 50, 21, 13, 16); } continue; }
     if (/^(jinja|otera|dote|ekai|ebai)$/.test(u.t)) continue; const id = place(u); if (id) add(id, u.x + u.w / 2 - 14, u.t === 'chapel' ? 60 : Y - 2, 28, 20); }
   // 商店街
   if (o && !o.gone && vis(o.gate - 40, o.apart.x + 700 - o.gate)) { const H = o.houses;
     add('shotengai', o.gate + 6, 90, 120, 22, 2); if (y < 1995) add('akadenwa', H[0].x + 58, 18, 11, 8, 2); if (y >= 1983 && y < 2016) add('midori', o.gate + 142, 36, 17, 32); add('postbox', o.sento.x - 32, 21, 9, 19, 2);
     for (const b of H) if (!b.gone && !b.hid && b.kind === 'house' && b.hue % 4 === 0 && 144 - b.shopw * 8 - 10 > 24) add('jihanki', b.x + b.shopw * 8 + 14, 24, 13, 20);
+    if (y < 2012) for (const b of H) { if (b.gone) continue; const st = root.TATE.style(G, b); add('antenna', b.x + (st === 1 ? 100 : 34) - 6, b.top * FH + root.TATE.deckY(st) + 26, 13, 12); }
     if (!o.sento.gone && !o.sento.hid) { add('entotsu', o.sento.x + 212, o.sento.top * FH + 60, 12, 46); if (m >= 895 && m < 1410) add('noren', o.sento.x + 93, 30, 38, 17, 2); }
     if (y < 1987) add('akichi', o.eki.x + 60, 30, 48, 30);
     if (k === 'joya' || k === 'hatsu') for (const b of H) if (!b.gone) add('kadomatsu', b.x - 2, 27, 8, 27, 3); }
   for (const x of root.ROSEN.cross(G)) add('fumikiri', x - 19, 46, 38, 42);
   // 駅。地上にあるあいだと、高架の下
-  for (const id in G.st) { const s = G.st[id]; if (!s.open || !vis(s.x - 100, s.x1 - s.x + 200)) continue; if (root.ROSEN.dy(G)) { const x = s.x + (s.stair[0] > s.x ? s.x1 - s.x + 2 : -88); add('dengonban', x + 3, 28, 19, 15, 2); add('kaisatsu', x + 28, 28, 30, 26, 2); add('kiosk', s.x + 60, G.ply + 28, 34, 26); continue; }
+  for (const id in G.st) { const s = G.st[id]; if (!s.open || !vis(s.x - 100, s.x1 - s.x + 200)) continue; { const E = root.EKI.Y; if (y < E.smoke) for (const x of [159, 329]) add('haizara', s.x + x, G.ply + 11, 6, 11, 2); if (y >= E.flap && y < E.led) for (const x of [62, s.x1 - s.x - 106]) add('patapata', s.x + x, G.ply + 58, 44, 13, 2); }
+    if (root.ROSEN.dy(G)) { const x = s.x + (s.stair[0] > s.x ? s.x1 - s.x + 2 : -88); add('dengonban', x + 3, 28, 19, 15, 2); add('kaisatsu', x + 28, 28, 30, 26, 2); add('kiosk', s.x + 60, G.ply + 28, 34, 26); continue; }
     const kg = s.naka ? s.stair[1] > s.stair[0] ? 2 : 4 : -1, dg = kg === 2 ? 4 : 2, E = root.EKI.Y; for (let g = 1; g * 58 < s.x1 - s.x; g++) { const x = s.x + g * 58; if (g === kg) continue; if (g === 1 || g === 5) add('kaisatsu', x + 13, 26, 36, 24, 2); else if (g === 3) { if (y < 2010) add('kiosk', x + 10, 31, 42, 28); } else if (g > 6) { if (y < 2008) add('soba', x, 34, 38, 26); } else if (y < E.den && g === dg) add('dengonban', x + 26, 29, 27, 20, 2); else if (g < 6 || y < E.ev) add('jihanki', x + 32, 20, 11, 18); } }
+  // 公園の箱ブランコ
+  if (G.MC && y < root.MACHI.Y.hako) add('hako', G.MC.koen.x + 39, 36, 38, 34, 2);
   // 神社
   if (o && vis(o.jinja.x, o.jinja.w)) { const a = o.jinja.x; add('torii', a + 28, 69, 47, 24, 2); if (k !== 'natsu' && k !== 'shichi' && k !== 'setsu') add('komainu', a + 233, 29, 12, 26); add('saisen', a + 284, 38, 36, 30, 2); add('shimenawa', a + 375, 27, 11, 9, 2);
     if (k === 'natsu') { add('yatai', a + 90, 32, 40, 24, 3); add('yagura', a + 152, 55, 41, 30, 3); add('chochin', a + 200, 58, 54, 12, 3); } if (k === 'joya' || k === 'hatsu') { add('yatai', a + 114, 32, 40, 24, 3); add('chochin', a + 150, 54, 60, 10, 3); add('kadomatsu', a + 256, 27, 8, 27, 3); }
@@ -164,14 +297,14 @@ function at(G, x, y, r0) { let b = null, d = 1e9; for (const e of list(G, x - 90
 /* 店や部屋の説明は、押したときに show で出すので、物としては選ばない */ const PL = new Set(Object.values(PLACE).filter(k => !/^(kaisatsu|kiosk)$/.test(k)));
 
 // ---------- 画面 ---------- 右上の「?」、街の上の印、上に出る説明の札。追いかけている人や時間には、さわらない
-function make(X) { const T = root.TEXT; if (!T || T.lang !== 'en') return null; const { G, V, $, view, store, busy } = X, doc = root.document, el = (t, id, c) => { const e = doc.createElement(t); if (id) e.id = id; if (c) e.className = c; return e; };
-  const b = el('button', 'nani-b'), i = el('i'), s = el('span'), box = el('div', 'nani'), card = el('div', 'nani-c'), h = el('b'), p = el('p'); i.textContent = '?'; s.textContent = UI.b; b.append(i, s); b.setAttribute('aria-label', UI.b); b.setAttribute('aria-pressed', 'false'); card.append(h, p); card.setAttribute('role', 'status'); card.hidden = true; box.hidden = true; doc.body.append(box, card, b); if (store.get().nani) b.className = 'sm'; T.TABLE.en.how.splice(3, 0, UI.how);
+function make(X) { const T = root.TEXT; if (!T || !UIS[T.lang]) return null; const UI = Object.assign({}, UIS[T.lang]); UI.b = sq(UI.b); UI.none = sq(UI.none); UI.how = UI.how.map(sq); const { G, V, $, view, store, busy } = X, doc = root.document, el = (t, id, c) => { const e = doc.createElement(t); if (id) e.id = id; if (c) e.className = c; return e; };
+  const b = el('button', 'nani-b'), i = el('i'), s = el('span'), box = el('div', 'nani'), card = el('div', 'nani-c'), h = el('b'), p = el('p'); i.textContent = '?'; s.textContent = UI.b; b.append(i, s); b.setAttribute('aria-label', UI.b); b.setAttribute('aria-pressed', 'false'); card.append(h, p); card.setAttribute('role', 'status'); card.hidden = true; box.hidden = true; doc.body.append(box, card, b); if (store.get().nani) b.className = 'sm'; T.TABLE[T.lang].how.splice(3, 0, UI.how);
   let on = false, first = false, tm = 0, raf = 0, marks = [], cur = null, last = 0;
   const close = () => { if (card.hidden && !cur) return; card.hidden = true; clearTimeout(tm); if (cur) { cur = null; mark(); } }, open = (id, sy, keep) => { const q = text(id, yr(G)); if (!q) return false; h.textContent = q[0]; p.textContent = q[1]; card.hidden = false; /* 押した物が札にかくれるときは、物の下に出す */ const r = card.getBoundingClientRect(); card.style.top = ''; if (sy != null && sy < r.bottom + 22) card.style.top = Math.round(sy + 26) + 'px'; clearTimeout(tm); if (!keep) tm = setTimeout(close, 6000 + q[1].length * 70); return true; };
   const mark = () => { for (const e of marks) e.el.className = e === cur ? 'on' : ''; };
   // 印。同じ物は、映っている中で1つだけ。前から出ている印を先に残して、ちらつかせない。指で押せるよう、間をあける
   const pick = () => { const v = view(), l = v.ok ? list(G, v.x + 14 * v.s, v.x + (v.W - 14) * v.s, v.y + (v.bot + 4) * v.s, v.y + (v.H - v.top) * v.s) : [], mid = v.x + v.W / 2 * v.s, S = (a, c) => c[5] - a[5] || Math.abs(a[1] + a[3] / 2 - mid) - Math.abs(c[1] + c[3] / 2 - mid), was = marks, got = [], pos = e => [(e[1] + e[3] / 2 - v.x) / v.s, v.H - (e[2] - e[4] / 2 - v.y) / v.s], ok = e => { if (got.some(g => g.e[0] === e[0])) return; const [x, y] = pos(e); if (got.length > 13 || got.some(g => Math.abs(g.x - x) < 34 && Math.abs(g.y - y) < 34)) return; const o = was.find(w => w.e[0] === e[0]); got.push({ e, x, y, el: o && !o.used ? (o.used = 1, o.el) : null }); };
-    l.sort(S); for (const w of was) { const e = l.find(e => e[0] === w.e[0] && Math.abs(e[1] - w.e[1]) < 14 && Math.abs(e[2] - w.e[2]) < 14); if (e) ok(e); } l.forEach(ok); for (const w of was) if (!w.used) w.el.remove(); for (const g of got) if (!g.el) { const q = g.el = el('button'); q.type = 'button'; q.textContent = '?'; box.appendChild(q); } for (const g of got) { g.el.setAttribute('aria-label', NOTES[g.e[0]][0]); g.el.onclick = ev => { ev.stopPropagation(); if (cur === g) { close(); return; } cur = g; open(g.e[0], g.y, 1); mark(); }; } const c = cur && got.find(g => g.e[0] === cur.e[0]); if (cur && !c) { cur = null; tm = setTimeout(close, 5000); } else cur = c || null; marks = got; mark(); put(v); if (first) { first = false; if (!got.length && v.ok) { h.textContent = ''; p.textContent = UI.none; card.style.top = ''; card.hidden = false; clearTimeout(tm); tm = setTimeout(close, 3600); } } };
+    l.sort(S); for (const w of was) { const e = l.find(e => e[0] === w.e[0] && Math.abs(e[1] - w.e[1]) < 14 && Math.abs(e[2] - w.e[2]) < 14); if (e) ok(e); } l.forEach(ok); for (const w of was) if (!w.used) w.el.remove(); for (const g of got) if (!g.el) { const q = g.el = el('button'); q.type = 'button'; q.textContent = '?'; box.appendChild(q); } for (const g of got) { g.el.setAttribute('aria-label', text(g.e[0], yr(G))[0]); g.el.onclick = ev => { ev.stopPropagation(); if (cur === g) { close(); return; } cur = g; open(g.e[0], g.y, 1); mark(); }; } const c = cur && got.find(g => g.e[0] === cur.e[0]); if (cur && !c) { cur = null; tm = setTimeout(close, 5000); } else cur = c || null; marks = got; mark(); put(v); if (first) { first = false; if (!got.length && v.ok) { h.textContent = ''; p.textContent = UI.none; card.style.top = ''; card.hidden = false; clearTimeout(tm); tm = setTimeout(close, 3600); } } };
   const put = v => { for (const g of marks) { g.x = (g.e[1] + g.e[3] / 2 - v.x) / v.s; g.y = v.H - (g.e[2] - g.e[4] / 2 - v.y) / v.s; g.el.style.transform = 'translate(' + g.x.toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)'; } };
   const step = t => { if (!on) return; raf = root.requestAnimationFrame(step); if (doc.hidden) return; const v = view(); box.hidden = !v.ok; if (t - last > 450 || t < last) { last = t; pick(); } else if (v.x !== step.x || v.y !== step.y || v.s !== step.s) put(v); step.x = v.x; step.y = v.y; step.s = v.s; };
   const set = z => { if (on === z) return; on = z; b.setAttribute('aria-pressed', z ? 'true' : 'false'); b.setAttribute('aria-label', z ? UI.off : UI.b); box.hidden = !z; close(); if (z) { if (b.className !== 'sm') { b.className = 'sm'; store.set({ nani: 1 }); } last = -1e9; first = true; raf = root.requestAnimationFrame(step); } else { root.cancelAnimationFrame(raf); for (const g of marks) g.el.remove(); marks = []; } };
@@ -181,5 +314,5 @@ function make(X) { const T = root.TEXT; if (!T || T.lang !== 'en') return null; 
   /* 場所、場面、行事。下の札と同時に、上に説明を出す。y は、その場所の高さ */
   const show = (id, y) => { if (!id) return; cur = null; mark(); const v = view(); open(id, y == null || !v.ok ? null : v.H - (y + 14 - v.y) / v.s); };
   return { tap, show, place, scene: id => SCENE[id] || '', ev: id => EV[id] || '', close, set, get on() { return on; }, get marks() { return marks; } }; }
-root.NANI = { NOTES, PLACE, SCENE, EV, UI, text, place, list, at, make };
+root.NANI = { NOTES, JA, PLACE, SCENE, EV, UIS, text, place, list, at, make };
 })(typeof window !== 'undefined' ? window : globalThis);
