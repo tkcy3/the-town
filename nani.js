@@ -279,7 +279,7 @@ function list(G, x0, x1, y0, y1) {
     if (u.t === 'home') { if (!u.h || u.aki || u.rest || Y < y0 || Y - 24 > y1) continue; ie = 1; const S = root.HOME.style(u), A = (id, a, q, w, h, p) => add(id, u.x + (S.m ? HW() - a - w : a), Y - q, w, h, p);
       u.h.z.forEach((z, i) => { const a = S.zx[i], w = z[1], t = z[0]; if (t === 'door') A('genkan', a + 2, 6, w - 4, 17); else if (t === 'futon') A('futon', a + 2, 15, w - 5, 8); else if (t === 'bath') A('ofuro', a + 12, 11, w - 18, 9); else if (t === 'kotatsu' || t === 'tatami') { if (y < 2006) A('tv', a + w - 13, 2, 12, 20, 2); if (y < 1998) A('denwa', a + w - 24, 10, 7, 13, 2); const v = (S.v + i * 5) % 3; if (v === 0) A('shoji', a + 4, 2, 16, 13); if (v === 2) A('tokonoma', a + 4, 2, 15, 14); } });
       if (u.h.id === 'fam' || u.h.id === 'old' || u.h.ko) A('kotatsu', S.zx[1] + (u.h.id === 'fam' ? 24 : 26) + 3, 15, 22, 8, 2); ie = 0; continue; }
-    /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h); continue; }
+    /* 会社と市役所の机の道具。dougu.js */ if (/^(office|open|server|jimu)$/.test(u.t)) { if (Y > y0 && Y - 24 < y1 && u._s !== 'shut') for (const [id, a, q, w, h] of root.DOUGU.mono(u)) add(id, u.x + a, Y - q, w, h, /^(fax|wapro|seizudai|densan)$/.test(id) ? 3 : id === 'jimuden' ? 1 : 2); continue; }
     if (u.t === 'sento') { if (u._s !== 'shut') { add('bandai', u.x + 1, 18, 17, 13, 2); add('mural', u.x + 160, 26, 50, 13, 2); add('gyunyu', u.x + 50, 21, 13, 16); } continue; }
     if (/^(jinja|otera|dote|ekai|ebai)$/.test(u.t)) continue; const id = place(u); if (id) add(id, u.x + u.w / 2 - 14, u.t === 'chapel' ? 60 : Y - 2, 28, 20); }
   // 商店街
