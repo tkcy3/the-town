@@ -128,6 +128,6 @@ function bus(h) { const { G, L, box, tint, dk, vis, nf } = h, E = G.E; if (!E ||
 const fit = (p, u, a, G) => { if (p.kind === 'ens') return u && (u.t === 'enr' || u.t === 'entei' || u.t === 'sanpo') ? 'work' : 'off'; if (p.kind !== 'en') return p.kind === 'oya' && p.en1.v < 3 && p.gi % 4 ? 'work' : 'off'; const y = p.en.v > 2; if (u && (u.t === 'entei' && a !== 'kaeri' || u.t === 'sanpo')) return 'enh'; if (u && u.t === 'enr') return y ? 'ens' : 'off'; return y ? 'enk' : 'off'; };
 // お散歩がいまどこか
 const when = (u, G, p) => { const E = u.E, m = G.min; if (!E.sanpo.here) return ''; const o = p && p.so != null ? p : E.cart, a = o.sr === 'cart' ? E.cart : o; if (hello(E, m)) return 'hello'; if (m <= T_GO) return 'gate'; const [x, d, w, mid] = pos(E, o, m), pk = m > parkAt(E, a) && m < homeAt(E, a); if (!pk) { if (w === 'flag' || w === 'sig') return 'mate'; if (mid || d && inRoad(E, x)) return 'cross'; if (w === 'inu' || w === 'hana') return w; } if (m < parkAt(E, a)) return 'walk'; return pk ? 'park' : 'back'; };
-root.EN = { nendo, at, when, busAt, make, floor, roof, snow, outside, sanpo, bus, room, act, fit, HAT, SPOT };
+root.EN = { /* 苗字を決めなおす(oyako.js) */ myoji: (p, f) => { const b = B0 && B0.m.get(p); if (b) { b.fam = f; b.name = f + ' ' + b.giv; } }, nendo, at, when, busAt, make, floor, roof, snow, outside, sanpo, bus, room, act, fit, HAT, SPOT };
 Object.assign(root.OLD.SPOT, SPOT); root.OLD.KIND.en = 1; A.SIGNT.enr = [''];
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -29,5 +29,5 @@ function life(G, p) { if (p.lf2) return p.lf2; const K = root.KOYOMI, l = [], b 
   /* 子ども */ const kids = q => E.list.filter(c => c !== q && c.tl.k === q.tl.k && c.tl.iv[0][0] === c.tl.born && c.fam === q.fam && c.tl.born - q.tl.born > 17 && c.tl.born - q.tl.born < 46 && on(c.tl.born) && (!q.ie || c.tl.born >= q.ie.y)); if (!E.list.some(q => q !== p && q.fam === p.fam && q.tl.k === p.tl.k && q.tl.f === p.tl.f && kids(q).some(c => kids(p).includes(c)) && Math.abs(q.tl.born - p.tl.born) > 14)) for (const c of kids(p)) ev(c.tl.born, '', 'ko', c.giv, c.bn.m, c.bn.d);
   if (root.KOI) root.KOI.life(G, p, (y, n, k, v) => l.push({ y, n, k, v }), K); return p.lf2 = l.filter(e => e.n != null).sort((a, c) => a.y - c.y || a.n - c.n); }
 const has = p => !!(p.kind === 'home' && p.tl && p.bn && p.tl.k !== 'crew' && !/^a/.test(p.tl.k)), back = G => G.E0.list.flatMap(p => p.tl.iv.slice(1).map((v, i) => v[2] === p.tl.iv[i][2] ? [v[0], p] : null).filter(Boolean));
-root.IE = { shinAll, wedN, shinOf, ooya, link, fin, set, now, soto, life, has, back, pairs: () => L };
+root.IE = { shinPairs: G => SHIN.map(([a, b]) => [G.E0.at('', a), G.E0.at('', b)]).filter(e => e[0] && e[1]), shinAll, wedN, shinOf, ooya, link, fin, set, now, soto, life, has, back, pairs: () => L };
 })(typeof window !== 'undefined' ? window : globalThis);
